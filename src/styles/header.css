@@ -1,0 +1,152 @@
+
+.site-header {
+  width: 100%;
+  background: var(--fundo);
+  position: relative;
+  z-index: 100;
+}
+
+.header-container {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 106px;
+  margin: 0 auto;
+  padding: 0 50px;
+  padding-left: 5%;
+  padding-right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-logo img {
+  width: 205px;
+  height: auto;
+  display: block;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-left: 100px;
+  gap: 30px;
+}
+
+.header-nav a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #242424;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.header-nav a:hover {
+  color: #14532D;
+}
+
+.header-nav a.ativo {
+  color: #14532D;
+  font-weight: 600;
+}
+
+.header-nav a.ativo::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #14532D;
+  border-radius: 2px;
+}
+
+.header-nav .header-assistente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #14532D;
+  color: #FFFFFF;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.header-nav .header-assistente:hover {
+  background: #1F6B40;
+  color: #FFFFFF;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #14532D;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .header-nav {
+    margin-left: 20px;
+    gap: 20px;
+  }
+
+  .header-container {
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-container {
+    min-height: 80px;
+    padding: 0 24px;
+  }
+
+  .header-logo img {
+    width: 165px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 24px;
+    background: #F7F7EF;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .header-nav.aberto {
+    display: flex;
+  }
+
+  .header-nav a.ativo::after {
+    display: none;
+  }
+}

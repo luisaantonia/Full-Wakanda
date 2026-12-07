@@ -1,0 +1,762 @@
+
+/* ========================================
+   RECYCL.AI — EDUCAÇÃO AMBIENTAL
+======================================== */
+
+.educacao-page.container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 14px 5% 40px;
+  box-sizing: border-box;
+}
+
+.educacao-page {
+  --edu-verde: #14532D;
+  --edu-verde-titulo: #345A26;
+  --edu-claro: #E7EFE3;
+  --edu-borda: #D5DED0;
+  --edu-texto: #374151;
+  --edu-titulo: #17251A;
+}
+
+.educacao-page h1,
+.educacao-page h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.educacao-page button,
+.educacao-page input {
+  font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
+
+.educacao-banner {
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+  padding: 48px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background-color: #D5E5D0;
+  background-image:
+    linear-gradient(
+      90deg,
+      #D5E5D0 0%,
+      #D5E5D0 55%,
+      rgba(213, 229, 208, 0.85) 60%,
+      rgba(213, 229, 208, 0.35) 67%,
+      transparent 75%
+    ),
+    url('/assets/educacao/banner.webp');
+
+  background-size: 100% 100%, auto 100%;
+  background-position: center, right center;
+  background-repeat: no-repeat;
+}
+
+.educacao-banner-content {
+  max-width: 650px;
+}
+
+.educacao-label {
+  display: block;
+  color: #14532D;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 22px;
+}
+
+.educacao-banner h1 {
+  color: #17251A;
+  font-size: clamp(36px, 3.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.educacao-banner h1 em {
+  color: #345A26;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.educacao-banner p {
+  max-width: 480px;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.educacao-section {
+  margin-top: 60px;
+  scroll-margin-top: 120px;
+}
+
+.educacao-section-heading {
+  margin-bottom: 28px;
+}
+
+.educacao-section-heading h2 {
+  color: #14532D;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.educacao-section-heading p {
+  color: #374151;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.educacao-section-heading .educacao-label {
+  margin-bottom: 8px;
+}
+
+
+/* ========================================
+   CARDS DE EDUCAÇÃO AMBIENTAL
+======================================== */
+
+.educacao-temas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.educacao-tema-card,
+.educacao-artigo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.educacao-tema-card:hover,
+.educacao-artigo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+}
+
+.educacao-card-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.educacao-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.educacao-card-content h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #14532D;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.educacao-card-content h3 svg {
+  flex-shrink: 0;
+}
+
+.educacao-card-content p {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.educacao-text-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #14532D;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+button.educacao-text-link {
+  cursor: pointer;
+}
+
+button.educacao-text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   BANNER — SUSTENTABILIDADE E ENCHENTES
+======================================== */
+
+.educacao-enchentes {
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+  margin-top: 70px;
+  padding: 48px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background-color: #14532D;
+  background-image:
+    linear-gradient(
+      90deg,
+      #14532D 0%,
+      #14532D 48%,
+      rgba(20, 83, 45, 0.90) 52%,
+      rgba(20, 83, 45, 0.50) 59%,
+      rgba(20, 83, 45, 0.15) 66%,
+      transparent 73%
+    ),
+    url('/assets/educacao/enchentes.webp');
+
+  background-size: 100% 100%, auto 110%;
+  background-position: center, right -20px center;
+  background-repeat: no-repeat;
+}
+
+.educacao-enchentes-content {
+  max-width: 620px;
+}
+
+.educacao-enchentes .educacao-label {
+  color: #D5E5D0;
+}
+
+.educacao-enchentes h2 {
+  color: #FFFFFF;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.educacao-enchentes h2 em {
+  color: #D5E5D0;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.educacao-enchentes p {
+  max-width: 520px;
+  color: #F1F5EF;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.educacao-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #D5E5D0;
+  border-radius: 6px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.educacao-outline-button:hover {
+  background: #D5E5D0;
+  color: #14532D;
+}
+
+
+/* ========================================
+   ARTIGOS E MATERIAIS EDUCATIVOS
+======================================== */
+
+.educacao-artigos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.educacao-artigo-image {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.educacao-artigo-card .educacao-card-content {
+  padding: 20px;
+}
+
+.educacao-artigo-card h3 {
+  font-size: 20px;
+}
+
+
+/* ========================================
+   NEWSLETTER
+======================================== */
+
+.educacao-newsletter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 320px;
+  margin-top: 70px;
+  padding: 36px 48px;
+  border-radius: 20px;
+  background: #D5E5D0;
+  overflow: hidden;
+}
+
+.educacao-newsletter-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 850px;
+}
+
+.educacao-newsletter .educacao-label {
+  margin-bottom: 12px;
+}
+
+.educacao-newsletter h2 {
+  color: #17251A;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.educacao-newsletter h2 em {
+  color: #345A26;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.educacao-newsletter p {
+  max-width: 760px;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.educacao-newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.educacao-email-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  background: #FFFFFF;
+  border: 1px solid #D5DED0;
+  border-radius: 6px;
+}
+
+.educacao-email-field svg {
+  color: #14532D;
+  flex-shrink: 0;
+}
+
+.educacao-email-field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #374151;
+  font-size: 14px;
+}
+
+.educacao-email-field:focus-within {
+  border-color: #14532D;
+  outline: 2px solid rgba(20, 83, 45, 0.15);
+}
+
+.educacao-email-field input::placeholder {
+  color: #6B7280;
+}
+
+.educacao-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #14532D;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.educacao-button:hover {
+  background: #1D6940;
+}
+
+.educacao-newsletter-image {
+  display: block;
+  width: 360px;
+  height: 260px;
+  max-width: 30%;
+  object-fit: contain;
+}
+
+.educacao-page button:focus-visible {
+  outline: 2px solid #79A483;
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   MODAL DA NEWSLETTER
+======================================== */
+
+.educacao-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 30, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.educacao-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 42px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.educacao-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #E7EFE3;
+  color: #14532D;
+  cursor: pointer;
+}
+
+.educacao-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #E7EFE3;
+  color: #14532D;
+}
+
+.educacao-modal h2 {
+  color: #14532D;
+  font-size: 30px;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.educacao-modal p {
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.educacao-modal .educacao-button {
+  margin-top: 12px;
+  border-radius: 50px;
+}
+
+
+/* ========================================
+   TELAS GRANDES
+======================================== */
+
+@media (min-width: 1440px) {
+
+  .educacao-banner {
+    min-height: 440px;
+    padding: 56px;
+  }
+
+  .educacao-enchentes {
+    min-height: 440px;
+    padding: 56px;
+  }
+
+  .educacao-card-image {
+    height: 200px;
+  }
+
+  .educacao-artigo-image {
+    height: 210px;
+  }
+
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .educacao-banner,
+  .educacao-enchentes {
+    min-height: 360px;
+    padding: 36px;
+  }
+
+  .educacao-banner-content,
+  .educacao-enchentes-content {
+    max-width: 65%;
+  }
+
+  .educacao-banner h1 {
+    font-size: 38px;
+  }
+
+  .educacao-temas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .educacao-artigos-grid {
+    gap: 16px;
+  }
+
+  .educacao-card-content {
+    padding: 18px;
+  }
+
+  .educacao-newsletter {
+    padding: 32px;
+  }
+
+  .educacao-newsletter-form {
+    flex-wrap: wrap;
+  }
+
+  .educacao-email-field {
+    flex-basis: 100%;
+  }
+
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+  .educacao-page.container {
+    padding: 12px 20px 40px;
+  }
+
+  .educacao-banner {
+    min-height: 340px;
+    padding: 28px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(213, 229, 208, 0.98),
+        rgba(213, 229, 208, 0.75)
+      ),
+      url('/assets/educacao/banner.webp');
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .educacao-banner-content,
+  .educacao-enchentes-content {
+    max-width: 100%;
+  }
+
+  .educacao-banner h1 {
+    font-size: 34px;
+  }
+
+  .educacao-banner p {
+    font-size: 16px;
+  }
+
+  .educacao-section {
+    margin-top: 40px;
+  }
+
+  .educacao-section-heading h2 {
+    font-size: 27px;
+  }
+
+  .educacao-section-heading p {
+    font-size: 15px;
+  }
+
+  .educacao-temas-grid,
+  .educacao-artigos-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .educacao-card-image,
+  .educacao-artigo-image {
+    height: 210px;
+  }
+
+  .educacao-enchentes {
+    margin-top: 40px;
+    min-height: 360px;
+    padding: 28px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(20, 83, 45, 0.98),
+        rgba(20, 83, 45, 0.75)
+      ),
+      url('/assets/educacao/enchentes.webp');
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .educacao-enchentes h2 {
+    font-size: 30px;
+  }
+
+  .educacao-enchentes p {
+    font-size: 15px;
+  }
+
+  .educacao-newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 40px;
+    padding: 28px;
+  }
+
+  .educacao-newsletter h2 {
+    font-size: 30px;
+  }
+
+  .educacao-newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .educacao-email-field {
+    flex: none;
+    width: 100%;
+  }
+
+  .educacao-newsletter-image {
+    align-self: center;
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .educacao-modal {
+    padding: 32px 24px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .educacao-banner,
+  .educacao-enchentes,
+  .educacao-newsletter {
+    padding: 24px;
+  }
+
+  .educacao-banner h1 {
+    font-size: 30px;
+  }
+
+  .educacao-newsletter h2 {
+    font-size: 28px;
+  }
+
+  .educacao-label {
+    font-size: 11px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .educacao-banner,
+  .educacao-enchentes {
+    background-size: cover;
+    background-position: center;
+  }
+}

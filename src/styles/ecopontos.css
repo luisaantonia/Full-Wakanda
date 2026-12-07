@@ -1,0 +1,603 @@
+
+/* =========================
+   ESTILOS GERAIS
+========================= */
+
+.ecopontos-page {
+  width: 100%;
+}
+
+.ecopontos-page h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.ecopontos-description {
+  font-size: 18px;
+  color: var(--texto);
+  margin-bottom: 32px;
+}
+
+
+/* =========================
+   BANNER PRINCIPAL
+========================= */
+
+.ecopontos-hero {
+  padding-top: 14px;
+  padding-bottom: 56px;
+}
+
+.ecopontos-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+  padding: 56px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 83, 45, 0.98) 0%,
+      rgba(20, 83, 45, 0.85) 30%,
+      rgba(20, 83, 45, 0.40) 60%,
+      rgba(20, 83, 45, 0) 100%
+    ),
+    url('/assets/ecopontos/banner.svg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ecopontos-banner-content {
+  max-width: 680px;
+}
+
+.ecopontos-banner .section-label {
+  color: #D5E5D0;
+}
+
+.ecopontos-banner h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.ecopontos-banner h1 em {
+  font-weight: 400;
+}
+
+.ecopontos-banner p {
+  max-width: 520px;
+  color: #F1F5EF;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   BUSCA E MAPA
+========================= */
+
+.ecopontos-search {
+  padding-bottom: 60px;
+  scroll-margin-top: 24px;
+}
+
+.ecopontos-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ecopontos-filters,
+.ecopontos-results {
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 480px;
+}
+
+
+/* =========================
+   FILTROS
+========================= */
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--verde-principal);
+  margin-bottom: 28px;
+}
+
+.filter-heading h3 {
+  font-size: 20px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--verde-principal);
+}
+
+.filter-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: #F8FAF6;
+  color: var(--texto);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-field select:focus {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 2px;
+}
+
+.ecopontos-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde-principal);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.ecopontos-button:hover {
+  background: var(--verde-hover);
+}
+
+.clear-filters {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--verde-principal);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clear-filters:hover {
+  background: var(--verde-claro);
+}
+
+
+/* =========================
+   MAPA LEAFLET
+========================= */
+
+.ecopontos-map {
+  position: relative;
+  height: 480px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-family: var(--fonte-texto);
+}
+
+.ecopontos-map .leaflet-control-zoom {
+  margin-top: 16px;
+  margin-right: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ecopontos-map .leaflet-control-zoom a {
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  color: var(--verde-principal);
+}
+
+
+/* =========================
+   RESULTADOS
+========================= */
+
+.ecopontos-results {
+  display: flex;
+  flex-direction: column;
+}
+
+.ecopontos-results > h3 {
+  font-size: 20px;
+  color: var(--verde-principal);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.results-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.results-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde-principal);
+}
+
+.results-empty h4 {
+  font-size: 16px;
+  color: var(--verde-principal);
+}
+
+.results-empty p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--texto-secundario);
+}
+
+.results-empty small {
+  font-size: 12px;
+  color: var(--verde-principal);
+}
+
+
+/* =========================
+   CATEGORIAS DE RESÍDUOS
+========================= */
+
+.ecopontos-categories {
+  padding-top: 12px;
+  padding-bottom: 64px;
+}
+
+.residuos-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.residuo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 260px;
+  padding: 20px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.residuo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--verde-principal);
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+}
+
+.residuo-card img {
+  width: 140px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.residuo-card h3 {
+  font-size: 17px;
+  color: var(--verde-principal);
+  margin-bottom: 8px;
+}
+
+.residuo-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--texto);
+  margin-bottom: 16px;
+}
+
+.residuo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--verde-principal);
+}
+
+
+/* =========================
+   ORIENTAÇÕES
+========================= */
+
+.ecopontos-guidelines {
+  padding-bottom: 80px;
+}
+
+.guidelines-banner {
+  padding: 40px 48px;
+  background: var(--verde-claro);
+  border-radius: 16px;
+}
+
+.guidelines-description {
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.guidelines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.guideline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.guideline-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  background: #D5E5D0;
+  color: var(--verde-principal);
+  border-radius: 12px;
+}
+
+.guideline-item h3 {
+  font-size: 18px;
+  color: var(--verde-principal);
+}
+
+.guideline-item p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1200px) {
+  .ecopontos-layout {
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
+    gap: 16px;
+  }
+
+  .ecopontos-filters,
+  .ecopontos-results {
+    padding: 18px;
+  }
+
+  .residuos-grid {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ecopontos-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .ecopontos-results {
+    grid-column: 1 / -1;
+    min-height: 240px;
+  }
+
+  .residuos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ecopontos-banner {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ecopontos-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ecopontos-filters {
+    min-height: auto;
+  }
+
+  .ecopontos-map {
+    height: 380px;
+  }
+
+  .ecopontos-banner {
+    min-height: 360px;
+    padding: 32px;
+  }
+
+  .ecopontos-banner p {
+    font-size: 16px;
+  }
+
+  .ecopontos-page h2 {
+    font-size: 28px;
+  }
+
+  .ecopontos-description {
+    font-size: 16px;
+  }
+
+  .residuos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guidelines-banner {
+    padding: 28px;
+  }
+
+  .guidelines-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecopontos-banner {
+    padding: 24px;
+  }
+
+  .ecopontos-banner h1 {
+    font-size: 34px;
+  }
+
+  .ecopontos-map {
+    height: 320px;
+  }
+
+  .residuo-card {
+    padding: 16px 12px;
+  }
+
+  .residuo-card img {
+    width: 110px;
+    height: 100px;
+  }
+
+  .residuo-card h3 {
+    font-size: 15px;
+  }
+}
+
+/* AJUSTE PARA TELAS GRANDES */
+
+.ecopontos-page,
+.ecopontos-page.container,
+.ecopontos-page .container {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.ecopontos-page.container {
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+@media (min-width: 1440px) {
+  .ecopontos-layout {
+    grid-template-columns: 300px minmax(0, 1fr) 300px;
+    gap: 24px;
+  }
+
+  .ecopontos-banner {
+    min-height: 440px;
+  }
+
+  .ecopontos-map {
+    height: 520px;
+  }
+
+  .ecopontos-filters,
+  .ecopontos-results {
+    min-height: 520px;
+  }
+
+  .residuos-grid {
+    gap: 24px;
+  }
+
+  .residuo-card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ecopontos-page .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* BANNER CONFORME O FIGMA */
+
+.ecopontos-banner {
+  background:
+    linear-gradient(
+      90deg,
+      #D5E5D0 0%,
+      rgba(213, 229, 208, 0.95) 25%,
+      rgba(213, 229, 208, 0.65) 40%,
+      rgba(213, 229, 208, 0.15) 60%,
+      transparent 75%
+    ),
+    url('/assets/ecopontos/banner.svg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ecopontos-banner h1 {
+  color: #17251A;
+  font-weight: 600;
+}
+
+.ecopontos-banner h1 em {
+  color: #14532D;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.ecopontos-banner .section-label {
+  color: #14532D;
+}
+
+.ecopontos-banner p {
+  color: #374151;
+  text-shadow: none;
+}
