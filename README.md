@@ -71,7 +71,7 @@ O projeto busca integrar tecnologia, análise de dados e inteligência artificia
 - Uvicorn
 - python-dotenv
 - httpx
-- 
+  
 As demais tecnologias serão documentadas conforme a evolução do projeto.
 
 ## Documentação
