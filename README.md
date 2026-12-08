@@ -77,7 +77,7 @@ As demais tecnologias serão documentadas conforme a evolução do projeto.
 ## Documentação
 
 - [Documentação técnica do front-end](./frontend/README.md)
-- [Documentação técnica do back-end](./docs/back-end.md)
+- [Documentação técnica do back-end](./backend/README.md)
 
 ## Status do projeto
 
