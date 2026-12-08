@@ -60,11 +60,24 @@ O projeto busca integrar tecnologia, análise de dados e inteligência artificia
 - UI Design
 - UX Design
 
+### Back-end
+
+- Python
+- FastAPI
+- SQLAlchemy
+- PyMySQL
+- MySQL
+- Google GenAI (Gemini)
+- Uvicorn
+- python-dotenv
+- httpx
+- 
 As demais tecnologias serão documentadas conforme a evolução do projeto.
 
 ## Documentação
 
 - [Documentação técnica do front-end](./frontend/README.md)
+- [Documentação técnica do back-end](./docs/back-end.md)
 
 ## Status do projeto
 
