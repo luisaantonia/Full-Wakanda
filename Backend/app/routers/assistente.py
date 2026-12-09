@@ -1,8 +1,9 @@
 import logging
-from google.genai import errors
 from fastapi import APIRouter, Depends, HTTPException
+from google.genai import errors
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
 from ..database import get_db
 from ..ia import IASemChave, perguntar_ao_recy
 from ..ratelimit import limitar
@@ -42,6 +43,15 @@ def perguntar(corpo: Pergunta, db: Session = Depends(get_db)):
         raise HTTPException(status_code=503, detail="O assistente está indisponível no momento.")
     except errors.APIError as erro:
         log.error("Erro na API da IA: %s", erro)
-        raise HTTPException(status_code=502, detail="O Recy está com dificuldade agora. Tente de novo em instantes.")
+        raise HTTPException(
+            status_code=502,
+            detail="O Recy está com dificuldade agora. Tente de novo em instantes.",
+        )
+    except Exception as erro:
+        log.error("Erro inesperado ao consultar o Recy ou o banco: %s", erro)
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível processar sua pergunta agora. Tente novamente.",
+        )
 
     return {"resposta": resposta}

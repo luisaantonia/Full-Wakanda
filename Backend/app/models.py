@@ -1,4 +1,14 @@
-from sqlalchemy import Column, Integer, String, Text, Boolean, DECIMAL, TIMESTAMP, JSON, func
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    Integer,
+    JSON,
+    Numeric,
+    String,
+    Text,
+    func,
+)
 from app.database import Base
 
 
@@ -13,9 +23,9 @@ class Ecoponto(Base):
     horario = Column(String(255), nullable=True)
     observacao = Column(Text, nullable=True)
     residuos_aceitos = Column(JSON, nullable=False)
-    latitude = Column(DECIMAL(10, 7), nullable=True)
-    longitude = Column(DECIMAL(10, 7), nullable=True)
-    criado_em = Column(TIMESTAMP, server_default=func.now())
+    latitude = Column(Numeric(10, 7), nullable=True)
+    longitude = Column(Numeric(10, 7), nullable=True)
+    criado_em = Column(DateTime(timezone=True), server_default=func.now())
 
 
 class Coleta(Base):
@@ -29,7 +39,7 @@ class Coleta(Base):
     horario = Column(String(100), nullable=True)
     frequencia = Column(String(100), nullable=True)
     observacao = Column(Text, nullable=True)
-    criado_em = Column(TIMESTAMP, server_default=func.now())
+    criado_em = Column(DateTime(timezone=True), server_default=func.now())
 
 
 class Artigo(Base):
@@ -43,7 +53,7 @@ class Artigo(Base):
     descricao = Column(Text, nullable=True)
     tempo_leitura = Column(String(50), nullable=True)
     conteudo = Column(JSON, nullable=False)
-    publicado_em = Column(TIMESTAMP, server_default=func.now())
+    publicado_em = Column(DateTime(timezone=True), server_default=func.now())
 
 
 class NewsletterInscrito(Base):
@@ -54,4 +64,4 @@ class NewsletterInscrito(Base):
     email = Column(String(180), unique=True, nullable=False, index=True)
     consentimento = Column(Boolean, nullable=False, default=True)
     ativo = Column(Boolean, nullable=False, default=True)
-    criado_em = Column(TIMESTAMP, server_default=func.now())
+    criado_em = Column(DateTime(timezone=True), server_default=func.now())

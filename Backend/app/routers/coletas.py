@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
 from ..database import get_db
 from ..models import Coleta
 from ..textos import normalizar
@@ -37,6 +38,7 @@ def consultar_coleta(
     return [
         _serializar_coleta(c)
         for c in coletas
-        if normalizar(c.bairro) == bairro_n
-        and (not tipo_n or normalizar(c.tipo) == tipo_n)
+        if c.bairro
+        and normalizar(c.bairro) == bairro_n
+        and (not tipo_n or (c.tipo and normalizar(c.tipo) == tipo_n))
     ]

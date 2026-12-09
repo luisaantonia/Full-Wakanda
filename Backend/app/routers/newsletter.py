@@ -20,7 +20,9 @@ class NewsletterCancelar(BaseModel):
 
 
 def verificar_chave_n8n(x_api_key: str = Header(default="")):
-    if not N8N_API_KEY or x_api_key != N8N_API_KEY:
+    chave_esperada = (N8N_API_KEY or "").strip()
+    chave_recebida = (x_api_key or "").strip()
+    if not chave_esperada or chave_recebida != chave_esperada:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Chave de API inválida ou ausente.",
@@ -89,7 +91,7 @@ def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db))
 def listar_inscritos_ativos(db: Session = Depends(get_db)):
     inscritos = (
         db.query(NewsletterInscrito)
-        .filter(NewsletterInscrito.ativo == True)
+        .filter(NewsletterInscrito.ativo.is_(True))
         .order_by(NewsletterInscrito.id.asc())
         .all()
     )

@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
+
 from ..database import get_db
 from ..models import Ecoponto
 from ..textos import normalizar
@@ -36,9 +37,12 @@ def listar_ecopontos(
     return [
         _serializar_ecoponto(e)
         for e in ecopontos
-        if (not bairro_n or normalizar(e.bairro) == bairro_n)
+        if (not bairro_n or (e.bairro and normalizar(e.bairro) == bairro_n))
         and (
             not residuo_n
-            or any(normalizar(r) == residuo_n for r in (e.residuos_aceitos or []))
+            or any(
+                normalizar(str(r)) == residuo_n
+                for r in (e.residuos_aceitos or [])
+            )
         )
     ]

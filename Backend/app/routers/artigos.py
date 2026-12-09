@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
 from ..database import get_db
 from ..models import Artigo
 
@@ -34,7 +35,8 @@ def listar_artigos(db: Session = Depends(get_db)):
 
 @router.get("/{slug}")
 def ler_artigo(slug: str, db: Session = Depends(get_db)):
-    artigo = db.query(Artigo).filter(Artigo.slug == slug).first()
+    slug_limpo = slug.strip()
+    artigo = db.query(Artigo).filter(Artigo.slug == slug_limpo).first()
     if not artigo:
         raise HTTPException(status_code=404, detail="Artigo não encontrado.")
     return _serializar_artigo(artigo, incluir_conteudo=True)

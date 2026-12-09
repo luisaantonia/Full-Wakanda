@@ -1,4 +1,6 @@
 import logging
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,7 +9,7 @@ from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import config, models
-from .database import Base, engine, SessionLocal
+from .database import Base, SessionLocal, engine
 from .routers import artigos, assistente, coletas, ecopontos, newsletter
 
 
@@ -19,7 +21,7 @@ app = FastAPI(title="RECYCL-AI", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.FRONTEND_URLS,
-    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-API-Key", "Authorization"],
 )
 
@@ -30,9 +32,14 @@ def iniciar_banco():
         Base.metadata.create_all(bind=engine)
         with SessionLocal() as db:
             db.execute(text("SELECT 1"))
-        log.info("Conectado ao MySQL (recycl_ai) com sucesso.")
+        log.info("Conectado ao PostgreSQL (Supabase) com sucesso.")
     except Exception as e:
-        log.error(f"Falha ao conectar no MySQL: {e}")
+        log.error(f"Falha ao conectar no PostgreSQL (Supabase): {e}")
+
+
+@app.get("/")
+def raiz():
+    return {"servico": "RECYCL-AI", "status": "ok"}
 
 
 @app.get("/api/saude")
@@ -77,4 +84,6 @@ if not config.N8N_API_KEY:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("app.main:app", host="127.0.0.1", port=config.PORTA, reload=True)
+    porta = int(os.getenv("PORT", getattr(config, "PORTA", 8000)))
+    host = "0.0.0.0" if os.getenv("RENDER") else "0.0.0.0"
+    uvicorn.run("app.main:app", host=host, port=porta, reload=False)
