@@ -1,0 +1,107 @@
+[
+  {
+    "id": "separacao-de-residuos",
+    "slug": "separacao-de-residuos",
+    "titulo": "Separação de resíduos",
+    "tema": "Separação de resíduos",
+    "imagem": "separacao.webp",
+    "descricao": "Aprenda a separar os resíduos e identificar o destino correto de cada material.",
+    "publicadoEm": "2026-10-10",
+    "tempoLeitura": "4 min de leitura",
+    "conteudo": [
+      "Separar os resíduos em casa começa com uma divisão simples no dia a dia: orgânicos e rejeitos de um lado, e materiais recicláveis limpos e secos do outro.",
+      "Papéis secos, plásticos (garrafas, potes e embalagens), metais (latas de alumínio e aço) e vidros vão para a coleta seletiva ou para pontos de entrega voluntária. Restos de comida, cascas e papel higiênico usado não devem ir para o saco de recicláveis.",
+      "Quando o material chega limpo e seco às unidades de triagem e cooperativas, aumenta muito o aproveitamento e melhora as condições de trabalho de quem faz a reciclagem."
+    ]
+  },
+  {
+    "id": "reciclagem-diaria",
+    "slug": "reciclagem-diaria",
+    "titulo": "Reciclagem diária",
+    "tema": "Reciclagem diária",
+    "imagem": "reciclagem.webp",
+    "descricao": "Descubra práticas de reciclagem e novas formas de reaproveitar os materiais.",
+    "publicadoEm": "2026-10-08",
+    "tempoLeitura": "4 min de leitura",
+    "conteudo": [
+      "A reciclagem diária funciona melhor quando vira parte da rotina sem complicação: ter um cesto exclusivo para recicláveis na cozinha ou na área de serviço já evita a mistura com resíduos úmidos.",
+      "Passe uma água rápida em potes ou embalagens com restos de alimento, escorra bem e amasse garrafas PET e latinhas para ocupar menos espaço no saco e no transporte.",
+      "Antes mesmo de descartar, vale pensar se o item pode ser reutilizado em casa, doado ou levado a um ecoponto específico."
+    ]
+  },
+  {
+    "id": "consumo-consciente",
+    "slug": "consumo-consciente",
+    "titulo": "Consumo consciente",
+    "tema": "Consumo consciente",
+    "imagem": "consumo.webp",
+    "descricao": "Adote hábitos sustentáveis e reduza o desperdício de recursos no dia a dia.",
+    "publicadoEm": "2026-10-05",
+    "tempoLeitura": "5 min de leitura",
+    "conteudo": [
+      "Consumo consciente é perguntar antes de comprar se você realmente precisa daquele item, se ele pode ser consertado ou emprestado e qual será o destino dele quando perder a utilidade.",
+      "Preferir refis, embalagens maiores quando fizer sentido e produtos duráveis reduz o volume de lixo gerado desde a origem.",
+      "Planejar compras de mercado e refeições também diminui o desperdício de alimentos e economiza dinheiro no fim do mês."
+    ]
+  },
+  {
+    "id": "residuos-especiais",
+    "slug": "residuos-especiais",
+    "titulo": "Resíduos especiais",
+    "tema": "Resíduos especiais",
+    "imagem": "eletronicos.webp",
+    "descricao": "Aprenda a descartar eletrônicos, pilhas, baterias e outros resíduos especiais.",
+    "publicadoEm": "2026-10-03",
+    "tempoLeitura": "4 min de leitura",
+    "conteudo": [
+      "Celulares antigos, cabos, carregadores, pilhas, baterias, óleo de cozinha usado e lâmpadas não devem ser jogados no lixo comum nem nos contêineres comuns.",
+      "Esses materiais contêm substâncias que podem contaminar o solo e a água, além de metais que podem ser reaproveitados por logística reversa ou pontos de coleta adequados.",
+      "Armazene o óleo usado em garrafa fechada e leve os resíduos especiais aos locais indicados na aba de Ecopontos."
+    ]
+  },
+  {
+    "id": "residuos-e-drenagem-urbana",
+    "slug": "residuos-e-drenagem-urbana",
+    "titulo": "Resíduos e drenagem urbana",
+    "tema": "Separação de resíduos",
+    "imagem": "drenagem.webp",
+    "descricao": "Entenda como o descarte incorreto de resíduos afeta a drenagem urbana.",
+    "publicadoEm": "2026-10-01",
+    "tempoLeitura": "5 min de leitura",
+    "conteudo": [
+      "Quando sacolas de lixo, garrafas e embalagens são deixadas soltas na rua ou descartadas fora de hora, a chuva carrega esses materiais para bocas de lobo, galerias e arroios.",
+      "O acúmulo de resíduos bloqueia a passagem da água e aumenta o risco de alagamentos em dias de chuva forte em áreas urbanas.",
+      "Respeitar os dias e horários da coleta e nunca descartar resíduos em calçadas, terrenos ou cursos d'água é uma proteção direta para o bairro."
+    ]
+  },
+  {
+    "id": "compostagem-domestica",
+    "slug": "compostagem-domestica",
+    "titulo": "Compostagem doméstica",
+    "tema": "Reciclagem diária",
+    "imagem": "compostagem.webp",
+    "descricao": "Aprenda a transformar resíduos orgânicos em adubo de forma simples.",
+    "publicadoEm": "2026-09-28",
+    "tempoLeitura": "5 min de leitura",
+    "conteudo": [
+      "Grande parte do que vai para o lixo doméstico é matéria orgânica, como cascas de frutas, verduras, borra de café e restos de poda.",
+      "Com a compostagem — seja em composteira doméstica ou em iniciativas locais — esses resíduos se transformam em adubo natural, reduzindo o volume enviado a aterros e a emissão de gases de decomposição.",
+      "Evite colocar carnes, laticínios, óleos em excesso e fezes de animais em composteiras caseiras simples para não gerar mau cheiro ou atrair pragas."
+    ]
+  },
+  {
+    "id": "os-5-rs-da-sustentabilidade",
+    "slug": "os-5-rs-da-sustentabilidade",
+    "titulo": "Os 5 Rs da sustentabilidade",
+    "tema": "Consumo consciente",
+    "imagem": "cinco-rs.webp",
+    "descricao": "Conheça práticas sustentáveis para reduzir os impactos no meio ambiente.",
+    "publicadoEm": "2026-09-25",
+    "tempoLeitura": "4 min de leitura",
+    "conteudo": [
+      "Os 5 Rs — Repensar, Recusar, Reduzir, Reutilizar e Reciclar — formam uma ordem prática de prioridade para diminuir o impacto ambiental.",
+      "Antes de reciclar, o ideal é repensar hábitos, recusar o que não é necessário e reduzir o excesso de embalagens e desperdícios.",
+      "Reutilizar o que ainda serve e encaminhar corretamente para a reciclagem fecha o ciclo de forma responsável."
+    ]
+  }
+]

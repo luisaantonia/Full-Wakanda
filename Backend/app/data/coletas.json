@@ -1,0 +1,317 @@
+[
+  {
+    "id": "azenha-seletiva",
+    "bairro": "Azenha",
+    "tipo": "Coleta seletiva",
+    "dias": "Terças e quintas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Disponibilize recicláveis limpos e secos em sacos transparentes ou azuis."
+  },
+  {
+    "id": "azenha-domiciliar",
+    "bairro": "Azenha",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Para orgânicos e rejeitos bem acondicionados."
+  },
+  {
+    "id": "azenha-automatizada",
+    "bairro": "Azenha",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Deposite os resíduos ensacados dentro dos contêineres cinza."
+  },
+  {
+    "id": "bom-fim-seletiva",
+    "bairro": "Bom Fim",
+    "tipo": "Coleta seletiva",
+    "dias": "Quartas e sábados",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Separe papel, plástico, metal e vidro."
+  },
+  {
+    "id": "bom-fim-domiciliar",
+    "bairro": "Bom Fim",
+    "tipo": "Coleta domiciliar",
+    "dias": "Terças, quintas e sábados",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Vias sem contêineres possuem recolhimento porta a porta."
+  },
+  {
+    "id": "bom-fim-automatizada",
+    "bairro": "Bom Fim",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Mantenha a tampa do contêiner fechada após o descarte."
+  },
+  {
+    "id": "centro-historico-seletiva",
+    "bairro": "Centro Histórico",
+    "tipo": "Coleta seletiva",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Atendimento reforçado na área central."
+  },
+  {
+    "id": "centro-historico-domiciliar",
+    "bairro": "Centro Histórico",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segunda a sábado",
+    "turno": "Noturno (a partir das 20h)",
+    "frequencia": "6x por semana",
+    "observacao": "Válido para trechos não atendidos por contêineres."
+  },
+  {
+    "id": "centro-historico-automatizada",
+    "bairro": "Centro Histórico",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Cobertura integral com contêineres de alta capacidade."
+  },
+  {
+    "id": "cidade-baixa-seletiva",
+    "bairro": "Cidade Baixa",
+    "tipo": "Coleta seletiva",
+    "dias": "Terças e sextas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Embale vidros quebrados em papelão ou garrafa PET antes de descartar."
+  },
+  {
+    "id": "cidade-baixa-domiciliar",
+    "bairro": "Cidade Baixa",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Para vias internas sem contêiner automatizado."
+  },
+  {
+    "id": "cidade-baixa-automatizada",
+    "bairro": "Cidade Baixa",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Utilize apenas para resíduos orgânicos e rejeitos ensacados."
+  },
+  {
+    "id": "cristal-seletiva",
+    "bairro": "Cristal",
+    "tipo": "Coleta seletiva",
+    "dias": "Segundas e quintas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Coloque os recicláveis na calçada pouco antes do horário."
+  },
+  {
+    "id": "cristal-domiciliar",
+    "bairro": "Cristal",
+    "tipo": "Coleta domiciliar",
+    "dias": "Terças, quintas e sábados",
+    "turno": "Diurno (a partir das 7h)",
+    "frequencia": "3x por semana",
+    "observacao": "Não misture podas ou entulhos ao lixo comum."
+  },
+  {
+    "id": "floresta-seletiva",
+    "bairro": "Floresta",
+    "tipo": "Coleta seletiva",
+    "dias": "Quartas e sábados",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Recicláveis secos e sem restos de alimentos."
+  },
+  {
+    "id": "floresta-domiciliar",
+    "bairro": "Floresta",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Recolhimento regular nas vias sem contêineres."
+  },
+  {
+    "id": "floresta-automatizada",
+    "bairro": "Floresta",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Disponível nos principais eixos do bairro."
+  },
+  {
+    "id": "menino-deus-seletiva",
+    "bairro": "Menino Deus",
+    "tipo": "Coleta seletiva",
+    "dias": "Terças e quintas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Desmonte caixas de papelão para otimizar espaço."
+  },
+  {
+    "id": "menino-deus-domiciliar",
+    "bairro": "Menino Deus",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Recolhimento porta a porta nas ruas não conteinerizadas."
+  },
+  {
+    "id": "menino-deus-automatizada",
+    "bairro": "Menino Deus",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Evite deixar sacolas fora do contêiner."
+  },
+  {
+    "id": "moinhos-de-vento-seletiva",
+    "bairro": "Moinhos de Vento",
+    "tipo": "Coleta seletiva",
+    "dias": "Segundas e quintas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Separe embalagens plásticas, latas, papéis e vidros."
+  },
+  {
+    "id": "moinhos-de-vento-domiciliar",
+    "bairro": "Moinhos de Vento",
+    "tipo": "Coleta domiciliar",
+    "dias": "Terças, quintas e sábados",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Para ruas sem cobertura de contêineres."
+  },
+  {
+    "id": "moinhos-de-vento-automatizada",
+    "bairro": "Moinhos de Vento",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Disponível em grande parte do bairro."
+  },
+  {
+    "id": "partenon-seletiva",
+    "bairro": "Partenon",
+    "tipo": "Coleta seletiva",
+    "dias": "Quartas e sábados",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Atendimento nas principais vias e travessas."
+  },
+  {
+    "id": "partenon-domiciliar",
+    "bairro": "Partenon",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Diurno (a partir das 7h)",
+    "frequencia": "3x por semana",
+    "observacao": "Acondicione bem os resíduos orgânicos."
+  },
+  {
+    "id": "petropolis-seletiva",
+    "bairro": "Petrópolis",
+    "tipo": "Coleta seletiva",
+    "dias": "Terças e sextas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Lave rapidamente embalagens com restos líquidos."
+  },
+  {
+    "id": "petropolis-domiciliar",
+    "bairro": "Petrópolis",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Vias residenciais sem contêiner automatizado."
+  },
+  {
+    "id": "petropolis-automatizada",
+    "bairro": "Petrópolis",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Presente em corredores viários do bairro."
+  },
+  {
+    "id": "restinga-seletiva",
+    "bairro": "Restinga",
+    "tipo": "Coleta seletiva",
+    "dias": "Quartas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "1x por semana",
+    "observacao": "Consulte a rua principal mais próxima caso resida em acesso estreito."
+  },
+  {
+    "id": "restinga-domiciliar",
+    "bairro": "Restinga",
+    "tipo": "Coleta domiciliar",
+    "dias": "Terças, quintas e sábados",
+    "turno": "Diurno (a partir das 7h)",
+    "frequencia": "3x por semana",
+    "observacao": "Coloque o lixo na frente de casa no início da manhã."
+  },
+  {
+    "id": "santana-seletiva",
+    "bairro": "Santana",
+    "tipo": "Coleta seletiva",
+    "dias": "Segundas e quintas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Recicláveis secos separados do lixo orgânico."
+  },
+  {
+    "id": "santana-domiciliar",
+    "bairro": "Santana",
+    "tipo": "Coleta domiciliar",
+    "dias": "Terças, quintas e sábados",
+    "turno": "Noturno (a partir das 19h)",
+    "frequencia": "3x por semana",
+    "observacao": "Para vias sem contêineres."
+  },
+  {
+    "id": "santana-automatizada",
+    "bairro": "Santana",
+    "tipo": "Coleta automatizada",
+    "dias": "Diariamente",
+    "turno": "Contínuo (contêineres na via pública)",
+    "frequencia": "Diária",
+    "observacao": "Cobertura na maior parte das vias do bairro."
+  },
+  {
+    "id": "tristeza-seletiva",
+    "bairro": "Tristeza",
+    "tipo": "Coleta seletiva",
+    "dias": "Terças e sextas-feiras",
+    "turno": "Diurno (a partir das 8h)",
+    "frequencia": "2x por semana",
+    "observacao": "Separe papel, plástico, metal e vidro."
+  },
+  {
+    "id": "tristeza-domiciliar",
+    "bairro": "Tristeza",
+    "tipo": "Coleta domiciliar",
+    "dias": "Segundas, quartas e sextas-feiras",
+    "turno": "Diurno (a partir das 7h)",
+    "frequencia": "3x por semana",
+    "observacao": "Recolhimento domiciliar regular."
+  }
+]

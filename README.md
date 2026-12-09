@@ -1,15 +1,118 @@
+# RECYCL.AI
 
-# RECYCL.AI | Análise Exploratória de Dados
+> Tecnologia, inteligência artificial e sustentabilidade para uma Porto Alegre mais consciente.
 
-## 1. Sobre o projeto
+---
 
-O RECYCL.AI é um projeto desenvolvido pela equipe Full-Wakanda durante o Challenge Based Learning (CBL) — Desafio Final do programa Geração Caldeira 2026.
+## Sobre o projeto
 
-A solução busca contribuir para a gestão sustentável de resíduos sólidos em Porto Alegre, facilitando o acesso às informações sobre coleta de resíduos, descarte adequado, ecopontos e educação ambiental.
+O RECYCL.AI é uma plataforma voltada à sustentabilidade e à gestão de resíduos sólidos em Porto Alegre, desenvolvida pela equipe Full Wakanda como parte do desafio final da trilha de IA & Dados do programa Geração Caldeira 2026.
+
+O projeto busca integrar tecnologia, análise de dados e inteligência artificial para facilitar o acesso à informação ambiental, incentivar o descarte correto de resíduos e promover hábitos mais sustentáveis.
+
+## Objetivos
+
+- Facilitar a localização de ecopontos.
+- Centralizar informações sobre a coleta de resíduos.
+- Incentivar a educação ambiental.
+- Disponibilizar indicadores e análises de dados ambientais.
+- Utilizar inteligência artificial para orientação ambiental.
+- Conscientizar sobre os impactos do descarte irregular de resíduos.
+- Contribuir para uma Porto Alegre mais sustentável.
+
+## Funcionalidades
+
+| Funcionalidade | Descrição |
+|---|---|
+| Home | Apresentação da plataforma e suas funcionalidades. |
+| Ecopontos | Localização de pontos de descarte de resíduos. |
+| Coleta | Consulta de informações sobre coleta de resíduos. |
+| Educação Ambiental | Conteúdos educativos sobre sustentabilidade. |
+| Indicadores | Visualização e análise de dados ambientais. |
+| Assistente Recy | Assistente virtual de orientação ambiental. |
+
+## Estrutura do repositório
+
+| Diretório | Descrição | Status |
+|---|---|---|
+| frontend/ | Interfaces e aplicação web | Em desenvolvimento |
+| Backend/ | APIs e serviços | Em desenvolvimento |
+| EDA/ | Bases de dados e Análise Exploratória de Dados | Concluído |
+| docs/ | Documentação complementar | Planejado |
+
+## Tecnologias
+
+### Front-end
+
+- React
+- TypeScript
+- Vite
+- CSS3
+- React Router DOM
+- Lucide React
+- Leaflet
+- OpenStreetMap
+
+### Design e prototipação
+
+- Figma
+- UI Design
+- UX Design
+
+### Back-end
+
+- Python
+- FastAPI
+- SQLAlchemy
+- PyMySQL
+- MySQL
+- Google GenAI (Gemini)
+- Uvicorn
+- python-dotenv
+- httpx
+
+### Dados e Analytics (EDA)
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Google Colab / Jupyter Notebook
+
+## Documentação
+
+- [Documentação técnica do front-end](./frontend/README.md)
+- [Documentação técnica do back-end](./Backend/README.md)
+- [Documentação da Análise Exploratória de Dados (EDA)](./EDA/README.md)
+
+## Status do projeto
+
+O projeto encontra-se em desenvolvimento colaborativo.
+
+As interfaces desktop do front-end foram implementadas, o back-end FastAPI foi estruturado e a Análise Exploratória de Dados (EDA) foi concluída. A integração completa entre as frentes e os testes de responsividade fazem parte das próximas etapas.
+
+## Equipe
+
+| Informação | Descrição |
+|---|---|
+| Projeto | RECYCL.AI |
+| Equipe | Full Wakanda |
+| Programa | Geração Caldeira 2026 |
+| Trilha | IA & Dados |
+| Etapa | Desafio Final |
+
+Projeto desenvolvido coletivamente, unindo conhecimentos em tecnologia, análise de dados, inteligência artificial e sustentabilidade.
+
+---
+
+# RECYCL.AI | Análise Exploratória de Dados (EDA)
+
+## 1. Sobre a etapa de Dados
 
 Este diretório concentra a etapa de Análise Exploratória de Dados (EDA), contemplando a investigação, o tratamento, a transformação e a documentação das bases utilizadas no projeto.
 
-## 2. Objetivos
+## 2. Objetivos da Análise
 
 - Investigar a qualidade e a estrutura das bases de dados.
 - Identificar valores ausentes, duplicidades e inconsistências.
@@ -20,7 +123,7 @@ Este diretório concentra a etapa de Análise Exploratória de Dados (EDA), cont
 - Disponibilizar bases tratadas para integração com o back-end.
 - Apoiar decisões orientadas por dados.
 
-## 3. Estrutura do diretório
+## 3. Estrutura do diretório EDA
 
 ```text
 EDA/
@@ -196,34 +299,32 @@ A implementação dessas funcionalidades depende da integração e das validaç�
 | `ecopontos_tratados.csv` | Localização e informações das unidades |
 | `ecopontos_materiais.csv` | Materiais aceitos e limites de descarte |
 | `ecopontos_indicadores_regionais.csv` | Indicadores territoriais |
-| `autos_infracao_tratados.csv` | Indicadores de fiscalização |
 
-### 9.2. Especificações dos arquivos tratados
+| autos_infracao_tratados.csv | Indicadores de fiscalização |
 
-- Formato: CSV.
-- Separador: ponto e vírgula (`;`).
-- Codificação: UTF-8 com BOM (`utf-8-sig`).
-- Cabeçalhos presentes na primeira linha.
-- Índice do DataFrame não exportado.
-- Valores ausentes preservados quando necessário.
+9.2. Especificações dos arquivos tratados
 
+• Formato: CSV.
+• Separador: ponto e vírgula (;).
+• Codificação: UTF-8 com BOM (utf-8-sig).
+• Cabeçalhos presentes na primeira linha.
+• Índice do DataFrame não exportado.
+• Valores ausentes preservados quando necessário.
 Exemplo de carregamento utilizando Python:
-
 ```python
 import pandas as pd
-
 df = pd.read_csv(
-    "coleta_seletiva_tratada.csv",
-    sep=";",
-    encoding="utf-8-sig"
+"coleta_seletiva_tratada.csv",
+sep=";",
+encoding="utf-8-sig"
 )
-
 df.head()
 ```
 
-## 10. Como executar os notebooks
+10. Como executar os notebooks
 
-### 10.1. Google Colab
+
+10.1. Google Colab
 
 1. Acesse https://colab.research.google.com/.
 2. Abra ou importe o notebook desejado.
@@ -232,87 +333,71 @@ df.head()
 5. Execute as células sequencialmente.
 6. Analise os resultados e as visualizações.
 7. Exporte os arquivos tratados.
-
 O notebook de ecopontos utiliza informações estruturadas manualmente a partir da fonte municipal consultada.
 
-### 10.2. Ambiente local
+10.2. Ambiente local
 
 Instale as dependências:
-
-```bash
-pip install pandas numpy matplotlib seaborn jupyter
-```
-
+bash pip install pandas numpy matplotlib seaborn jupyter 
 Inicie o Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
+bash jupyter notebook 
 Para execução local, adapte as células específicas de upload e download do Google Colab e os caminhos dos arquivos.
 
-## 11. Fontes de dados
+11. Fontes de dados
 
 As informações utilizadas foram obtidas de fontes públicas da Prefeitura Municipal de Porto Alegre.
 
-| Fonte | Disponibilidade |
-|---|---|
-| Coleta seletiva | [Portal de Dados Abertos](https://dadosabertos.poa.br/dataset/coleta-seletiva) |
-| Coleta domiciliar | [Portal de Dados Abertos](https://dadosabertos.poa.br/dataset/coleta-domiciliar) |
-| Autos de infração | [Portal de Dados Abertos](https://dadosabertos.poa.br/dataset/autos-de-infracao) |
-| Ecopontos | [DMLU — Destino Certo](https://www.prefeitura.poa.br/dmlu/projetos/destino-certo-ecopontos) |
-| Regiões municipais | [Orçamento Participativo](https://www.prefeitura.poa.br/smgov/orcamento-participativo) |
+Fonte	Disponibilidade
+Coleta seletiva	Portal de Dados Abertos
+Coleta domiciliar	Portal de Dados Abertos
+Autos de infração	Portal de Dados Abertos
+Ecopontos	DMLU — Destino Certo
+Regiões municipais	Orçamento Participativo
 
-### 11.1. Licenciamento e atribuição
+
+11.1. Licenciamento e atribuição
 
 As bases de coleta seletiva, coleta domiciliar e autos de infração são atribuídas à Prefeitura Municipal de Porto Alegre e ao Departamento Municipal de Limpeza Urbana (DMLU).
-
 As condições de licenciamento e suas versões devem ser verificadas nas páginas oficiais dos respectivos conjuntos de dados antes de sua redistribuição pública.
-
 A licença específica das informações estruturadas a partir da página dos ecopontos permanece pendente de confirmação.
-
 Os dados tratados representam adaptações realizadas para fins acadêmicos no projeto RECYCL.AI, não constituindo uma publicação oficial da Prefeitura.
 
-## 12. Limitações e considerações
+12. Limitações e considerações
 
-- As bases de coleta representam programações, não a confirmação de coletas efetivamente realizadas.
-- Os arquivos de coleta apresentam data de extração de 13/06/2023, sendo necessária a validação da vigência das informações.
-- A ausência de informações sobre o lado do logradouro não implica ausência de atendimento.
-- Os setores de coleta não correspondem necessariamente aos bairros ou regiões administrativas.
-- Os registros de coleta automatizada não apresentam dias e horários explícitos na base analisada.
-- As informações dos ecopontos foram estruturadas a partir de uma consulta realizada em dezembro de 2026.
-- A classificação territorial dos ecopontos deve ser validada antes da utilização em produção.
-- A ausência de ecopontos identificados em uma região não comprova ausência de outros serviços de descarte.
-- Os autos de infração representam registros de fiscalização, não a totalidade das irregularidades existentes.
-- As penalidades são expressas em UFM, não em reais.
-- As repetições dos autos de infração não foram excluídas devido à ausência de identificador único.
-- A análise não estabelece relações causais entre descarte irregular e enchentes.
-- A reexecução integral dos notebooks em um ambiente independente permanece como etapa recomendada de validação.
+• As bases de coleta representam programações, não a confirmação de coletas efetivamente realizadas.
+• Os arquivos de coleta apresentam data de extração de 13/06/2023, sendo necessária a validação da vigência das informações.
+• A ausência de informações sobre o lado do logradouro não implica ausência de atendimento.
+• Os setores de coleta não correspondem necessariamente aos bairros ou regiões administrativas.
+• Os registros de coleta automatizada não apresentam dias e horários explícitos na base analisada.
+• As informações dos ecopontos foram estruturadas a partir de uma consulta realizada em dezembro de 2026.
+• A classificação territorial dos ecopontos deve ser validada antes da utilização em produção.
+• A ausência de ecopontos identificados em uma região não comprova ausência de outros serviços de descarte.
+• Os autos de infração representam registros de fiscalização, não a totalidade das irregularidades existentes.
+• As penalidades são expressas em UFM, não em reais.
+• As repetições dos autos de infração não foram excluídas devido à ausência de identificador único.
+• A análise não estabelece relações causais entre descarte irregular e enchentes.
+• A reexecução integral dos notebooks em um ambiente independente permanece como etapa recomendada de validação.
 
-## 13. Documentação complementar
+13. Documentação complementar
 
-O arquivo `RECYCLAI_Relatorio_Consolidado_EDA.docx` reúne a metodologia, os principais resultados, as interpretações, as limitações e as recomendações das quatro análises desenvolvidas.
-
+O arquivo RECYCLAI_Relatorio_Consolidado_EDA.docx reúne a metodologia, os principais resultados, as interpretações, as limitações e as recomendações das quatro análises desenvolvidas.
 Os notebooks apresentam os códigos, gráficos, testes de validação e interpretações detalhadas de cada etapa.
 
-## 14. Responsável pelas análises
+14. Responsável pelas análises
 
-**Rayssa Soares da Silva**
+Rayssa Soares da Silva
+• Trilha: Inteligência Artificial e Dados
+• Programa: Geração Caldeira 2026
+• Equipe: Full-Wakanda
+• Projeto: RECYCL.AI
+• GitHub: @coded-by-ray
 
-- Trilha: Inteligência Artificial e Dados
-- Programa: Geração Caldeira 2026
-- Equipe: Full-Wakanda
-- Projeto: RECYCL.AI
-- GitHub: [@coded-by-ray](https://github.com/coded-by-ray)
-
-## 15. Considerações finais
+15. Considerações finais
 
 A etapa de Análise Exploratória de Dados estabelece uma base técnica para o desenvolvimento do RECYCL.AI, transformando informações públicas em dados estruturados, documentados e preparados para integração.
-
 O projeto busca aproximar tecnologia, sustentabilidade e cidadania, incentivando decisões orientadas por dados e práticas ambientalmente responsáveis.
 
----
+Pequenas atitudes, grandes transformações.
 
-Desenvolvido para o Challenge Based Learning — Geração Caldeira 2026.
-
-**RECYCL.AI | Full-Wakanda**
+RECYCL.AI | Full Wakanda
+Geração Caldeira 2026 — IA & Dados
