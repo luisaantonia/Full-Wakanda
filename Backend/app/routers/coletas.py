@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -21,6 +21,17 @@ def _serializar_coleta(c: Coleta) -> dict:
     }
 
 
+@router.get("/bairros")
+def listar_bairros_coleta(db: Session = Depends(get_db)):
+    bairros = (
+        db.query(Coleta.bairro)
+        .filter(Coleta.bairro.isnot(None))
+        .distinct()
+        .all()
+    )
+    return sorted({b[0].strip() for b in bairros if b[0] and b[0].strip()})
+
+
 @router.get("")
 def consultar_coleta(
     bairro: str = "",
@@ -30,15 +41,11 @@ def consultar_coleta(
     bairro_n = normalizar(bairro)
     tipo_n = normalizar(tipo)
 
-    if not bairro_n:
-        raise HTTPException(status_code=400, detail="Informe o bairro.")
-
     coletas = db.query(Coleta).all()
 
     return [
         _serializar_coleta(c)
         for c in coletas
-        if c.bairro
-        and normalizar(c.bairro) == bairro_n
+        if (not bairro_n or (c.bairro and normalizar(c.bairro) == bairro_n))
         and (not tipo_n or (c.tipo and normalizar(c.tipo) == tipo_n))
     ]

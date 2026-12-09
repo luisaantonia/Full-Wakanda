@@ -23,6 +23,17 @@ def _serializar_ecoponto(e: Ecoponto) -> dict:
     }
 
 
+@router.get("/bairros")
+def listar_bairros_ecopontos(db: Session = Depends(get_db)):
+    bairros = (
+        db.query(Ecoponto.bairro)
+        .filter(Ecoponto.bairro.isnot(None))
+        .distinct()
+        .all()
+    )
+    return sorted({b[0].strip() for b in bairros if b[0] and b[0].strip()})
+
+
 @router.get("")
 def listar_ecopontos(
     bairro: str = "",
@@ -41,7 +52,7 @@ def listar_ecopontos(
         and (
             not residuo_n
             or any(
-                normalizar(str(r)) == residuo_n
+                residuo_n in normalizar(str(r)) or normalizar(str(r)) in residuo_n
                 for r in (e.residuos_aceitos or [])
             )
         )
