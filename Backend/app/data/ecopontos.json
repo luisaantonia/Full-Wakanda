@@ -1,0 +1,378 @@
+[
+  {
+    "id": "udc-aterro-norte",
+    "nome": "UDC Aterro Norte",
+    "tipo": "UDC",
+    "endereco": "Rua Sérgio Jungblut Dieterich, 1.201",
+    "bairro": "Sarandi",
+    "horario": "Seg a sex, 7h às 18h; sáb e feriados, 7h às 12h",
+    "observacao": "9ª UDC inaugurada em abril de 2026. Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -29.9926,
+    "longitude": -51.1325
+  },
+  {
+    "id": "udc-bernardino-silveira-de-amorim",
+    "nome": "UDC Bernardino Silveira de Amorim",
+    "tipo": "UDC",
+    "endereco": "Av. Bernardino Silveira de Amorim, 2.261",
+    "bairro": "Rubem Berta",
+    "horario": "Seg a sex, 8h às 17h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia"
+    },
+    "latitude": -30.0085,
+    "longitude": -51.1142
+  },
+  {
+    "id": "udc-cancio-gomes",
+    "nome": "UDC Câncio Gomes",
+    "tipo": "UDC",
+    "endereco": "Travessa Carmem, 111",
+    "bairro": "Floresta",
+    "horario": "Seg a sex, 7h às 19h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -30.0221,
+    "longitude": -51.2094
+  },
+  {
+    "id": "udc-carvalho-de-freitas",
+    "nome": "UDC Carvalho de Freitas",
+    "tipo": "UDC",
+    "endereco": "Rua Professor Carvalho de Freitas, 1.012",
+    "bairro": "Glória",
+    "horario": "Seg a sex, 7h às 19h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -30.0785,
+    "longitude": -51.1924
+  },
+  {
+    "id": "udc-centro",
+    "nome": "UDC Centro",
+    "tipo": "UDC",
+    "endereco": "Av. Alberto Bins, 667",
+    "bairro": "Centro Histórico",
+    "horario": "Seg a sex, 7h às 19h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -30.0279,
+    "longitude": -51.2219
+  },
+  {
+    "id": "udc-cruzeiro-do-sul",
+    "nome": "UDC Cruzeiro do Sul",
+    "tipo": "UDC",
+    "endereco": "Av. Cruzeiro do Sul, 1.445",
+    "bairro": "Santa Tereza",
+    "horario": "Seg a sex, 8h às 17h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia"
+    },
+    "latitude": -30.0754,
+    "longitude": -51.2238
+  },
+  {
+    "id": "udc-fatima-pinto",
+    "nome": "UDC Fátima Pinto",
+    "tipo": "UDC",
+    "endereco": "Rua Alfredo Ferreira Rodrigues, 975",
+    "bairro": "Bom Jesus",
+    "horario": "Seg a sex, 8h às 17h; sáb e feriados, 8h às 12h",
+    "observacao": "Fechado temporariamente para reformas. Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia"
+    },
+    "latitude": -30.0448,
+    "longitude": -51.1618
+  },
+  {
+    "id": "udc-humaita",
+    "nome": "UDC Humaitá",
+    "tipo": "UDC",
+    "endereco": "Rua José Aloísio Filho, 780",
+    "bairro": "Humaitá",
+    "horario": "Seg a sex, 8h às 16h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -29.9852,
+    "longitude": -51.1965
+  },
+  {
+    "id": "udc-princesa-isabel",
+    "nome": "UDC Princesa Isabel",
+    "tipo": "UDC",
+    "endereco": "Av. Ipiranga, 2765 (entrada pela Rua Livramento, esquina com Av. Princesa Isabel)",
+    "bairro": "Santana",
+    "horario": "Seg a sex, 7h às 19h; sáb e feriados, 8h às 12h",
+    "observacao": "Sede das UDCs: (51) 3289-6821",
+    "residuosAceitos": [
+      "Resíduos da construção",
+      "Volumosos",
+      "Plásticos",
+      "Gesso"
+    ],
+    "regras": {
+      "construcaoCivil": "Até 0,5 m³/dia",
+      "vegetacao": "Até 1 m³/dia",
+      "reciclaveis": "Sem limitação de quantidade",
+      "volumosos": "Até 1 m³/dia",
+      "pneus": "Até 4 por pessoa/dia",
+      "gesso": "Até 1 m³/pessoa"
+    },
+    "latitude": -30.0484,
+    "longitude": -51.2091
+  },
+  {
+    "id": "pev-belem-novo",
+    "nome": "PEV Belém Novo",
+    "tipo": "PEV (Recicláveis Gerais)",
+    "endereco": "Rua Desembargador Melo Guimarães, 12",
+    "bairro": "Belém Novo",
+    "horario": null,
+    "observacao": "Posto de Entrega Voluntária para recicláveis gerais.",
+    "residuosAceitos": ["Plásticos"],
+    "latitude": -30.2116,
+    "longitude": -51.1819
+  },
+  {
+    "id": "pev-cavalhada",
+    "nome": "PEV Cavalhada",
+    "tipo": "PEV (Recicláveis Gerais)",
+    "endereco": "Av. Otto Niemeyer, 3.206",
+    "bairro": "Cavalhada",
+    "horario": null,
+    "observacao": "Posto de Entrega Voluntária para recicláveis gerais.",
+    "residuosAceitos": ["Plásticos"],
+    "latitude": -30.1056,
+    "longitude": -51.2248
+  },
+  {
+    "id": "vidro-marinha-do-brasil",
+    "nome": "Coletor Parque Marinha do Brasil",
+    "tipo": "Contêiner Exclusivo (Vidro)",
+    "endereco": "Av. Borges de Medeiros, 2.697 (entrada de veículos do parque)",
+    "bairro": "Praia de Belas",
+    "horario": null,
+    "observacao": "Contêiner coletor exclusivo para vidro.",
+    "residuosAceitos": ["Plásticos"],
+    "latitude": -30.0568,
+    "longitude": -51.2314
+  },
+  {
+    "id": "vidro-redencao",
+    "nome": "Coletor Parque da Redenção",
+    "tipo": "Contêiner Exclusivo (Vidro)",
+    "endereco": "Av. José Bonifácio, 25 (na calçada)",
+    "bairro": "Farroupilha",
+    "horario": null,
+    "observacao": "Contêiner coletor exclusivo para vidro.",
+    "residuosAceitos": ["Plásticos"],
+    "latitude": -30.0365,
+    "longitude": -51.2141
+  },
+  {
+    "id": "pere-procempa",
+    "nome": "PERE Procempa",
+    "tipo": "PERE (Resíduos Eletrônicos)",
+    "endereco": "Rua João Neves da Fontoura, 91",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de entrega de resíduos eletrônicos.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0478,
+    "longitude": -51.2156
+  },
+  {
+    "id": "pere-dmlu-conceicao",
+    "nome": "PERE DMLU Conceição",
+    "tipo": "PERE (Resíduos Eletrônicos)",
+    "endereco": "Rua Alberto Bins, s/nº (embaixo do Viaduto da Conceição)",
+    "bairro": "Centro Histórico",
+    "horario": null,
+    "observacao": "Ponto de entrega de resíduos eletrônicos.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0268,
+    "longitude": -51.2198
+  },
+  {
+    "id": "peof-sede-dmlu",
+    "nome": "PEOF Sede Administrativa do DMLU",
+    "tipo": "PEOF (Óleo de Fritura)",
+    "endereco": "Av. da Azenha, 631",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de entrega de óleo de fritura.",
+    "residuosAceitos": ["Óleo de cozinha"],
+    "latitude": -30.0496,
+    "longitude": -51.2169
+  },
+  {
+    "id": "peof-setor-norte",
+    "nome": "PEOF Unidade de Serviço Setor Norte (DMLU)",
+    "tipo": "PEOF (Óleo de Fritura)",
+    "endereco": "Rua Dom Jaime de Barros Câmara, 815",
+    "bairro": "Sarandi",
+    "horario": null,
+    "observacao": "Ponto de entrega de óleo de fritura.",
+    "residuosAceitos": ["Óleo de cozinha"],
+    "latitude": -29.9974,
+    "longitude": -51.1358
+  },
+  {
+    "id": "pilhas-dep-dmae-cidade-baixa",
+    "nome": "Coleta de Pilhas e Baterias — Sede DEP / DMAE",
+    "tipo": "Pilhas e Baterias",
+    "endereco": "Rua General Lima e Silva, 972",
+    "bairro": "Cidade Baixa",
+    "horario": null,
+    "observacao": "Ponto de descarte de pilhas e baterias.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0414,
+    "longitude": -51.2226
+  },
+  {
+    "id": "pilhas-sede-dmlu",
+    "nome": "Coleta de Pilhas e Baterias — Sede Administrativa do DMLU",
+    "tipo": "Pilhas e Baterias",
+    "endereco": "Av. da Azenha, 631",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de descarte de pilhas e baterias.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0496,
+    "longitude": -51.2169
+  },
+  {
+    "id": "pere-procempa",
+    "nome": "PERE Procempa",
+    "tipo": "PERE (Resíduos Eletrônicos)",
+    "endereco": "Rua João Neves da Fontoura, 91",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de entrega de resíduos eletrônicos.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0485,
+    "longitude": -51.2156
+  },
+  {
+    "id": "peof-sede-dmlu",
+    "nome": "PEOF Sede Administrativa do DMLU",
+    "tipo": "PEOF (Óleo de Fritura)",
+    "endereco": "Av. da Azenha, 631",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de entrega de óleo de fritura.",
+    "residuosAceitos": ["Óleo de cozinha"],
+    "latitude": -30.0496,
+    "longitude": -51.2172
+  },
+  {
+    "id": "pilhas-sede-dmlu",
+    "nome": "Coleta de Pilhas e Baterias — Sede Administrativa do DMLU",
+    "tipo": "Pilhas e Baterias",
+    "endereco": "Av. da Azenha, 631",
+    "bairro": "Azenha",
+    "horario": null,
+    "observacao": "Ponto de descarte de pilhas e baterias.",
+    "residuosAceitos": ["Eletrônicos"],
+    "latitude": -30.0498,
+    "longitude": -51.2164
+  }
+]
+

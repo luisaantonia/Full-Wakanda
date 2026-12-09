@@ -1,0 +1,136 @@
+from fastapi import APIRouter, Depends, Header, HTTPException, status
+from pydantic import BaseModel, EmailStr
+from sqlalchemy.orm import Session
+
+from app.config import N8N_API_KEY
+from app.database import get_db
+from app.models import NewsletterInscrito
+
+router = APIRouter(prefix="/api/newsletter", tags=["Newsletter"])
+
+
+class NewsletterCreate(BaseModel):
+    nome: str
+    email: EmailStr
+    consentimento: bool = True
+
+
+class NewsletterCancelar(BaseModel):
+    email: EmailStr
+
+
+def verificar_chave_n8n(x_api_key: str = Header(default="")):
+    if not N8N_API_KEY or x_api_key != N8N_API_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Chave de API inválida ou ausente.",
+        )
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db)):
+    if not dados.consentimento:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="É necessário aceitar o recebimento da newsletter.",
+        )
+
+    email_normalizado = dados.email.strip().lower()
+    existente = (
+        db.query(NewsletterInscrito)
+        .filter(NewsletterInscrito.email == email_normalizado)
+        .first()
+    )
+
+    if existente:
+        if not existente.ativo:
+            existente.ativo = True
+            existente.nome = dados.nome.strip()
+            existente.consentimento = True
+            db.commit()
+            db.refresh(existente)
+            return {
+                "mensagem": "Inscrição reativada com sucesso!",
+                "inscrito": {
+                    "id": existente.id,
+                    "nome": existente.nome,
+                    "email": existente.email,
+                    "ativo": existente.ativo,
+                },
+            }
+
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Este e-mail já está cadastrado na newsletter.",
+        )
+
+    novo = NewsletterInscrito(
+        nome=dados.nome.strip(),
+        email=email_normalizado,
+        consentimento=True,
+        ativo=True,
+    )
+    db.add(novo)
+    db.commit()
+    db.refresh(novo)
+
+    return {
+        "mensagem": "Inscrição realizada com sucesso!",
+        "inscrito": {
+            "id": novo.id,
+            "nome": novo.nome,
+            "email": novo.email,
+            "ativo": novo.ativo,
+        },
+    }
+
+
+@router.get("/inscritos", dependencies=[Depends(verificar_chave_n8n)])
+def listar_inscritos_ativos(db: Session = Depends(get_db)):
+    inscritos = (
+        db.query(NewsletterInscrito)
+        .filter(NewsletterInscrito.ativo == True)
+        .order_by(NewsletterInscrito.id.asc())
+        .all()
+    )
+
+    lista = [
+        {
+            "id": item.id,
+            "nome": item.nome,
+            "email": item.email,
+            "ativo": item.ativo,
+            "criado_em": item.criado_em.isoformat() if getattr(item, "criado_em", None) else None,
+        }
+        for item in inscritos
+    ]
+
+    return {
+        "total": len(lista),
+        "inscritos": lista,
+    }
+
+
+@router.post("/cancelar")
+def cancelar_inscricao(dados: NewsletterCancelar, db: Session = Depends(get_db)):
+    email_normalizado = dados.email.strip().lower()
+    inscrito = (
+        db.query(NewsletterInscrito)
+        .filter(NewsletterInscrito.email == email_normalizado)
+        .first()
+    )
+
+    if not inscrito:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="E-mail não encontrado na lista de inscritos.",
+        )
+
+    inscrito.ativo = False
+    db.commit()
+
+    return {
+        "mensagem": "Inscrição cancelada com sucesso.",
+        "email": inscrito.email,
+        "ativo": inscrito.ativo,
+    }
