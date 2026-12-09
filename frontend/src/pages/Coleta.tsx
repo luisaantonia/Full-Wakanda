@@ -11,6 +11,7 @@ import {
   Calendar,
 } from 'lucide-react';
 
+import NewsletterSection from '../components/NewsletterSection';
 import '../styles/coleta.css';
 
 const API_BASE_URL = (
@@ -553,6 +554,9 @@ export default function Coleta() {
           className="coleta-awareness-image"
         />
       </section>
+
+      {/* BOLETIM AMBIENTAL */}
+      <NewsletterSection />
     </main>
   );
 }

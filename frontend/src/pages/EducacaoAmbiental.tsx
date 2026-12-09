@@ -1,17 +1,12 @@
-
-import { useState } from 'react';
-
 import {
   Recycle,
   Leaf,
   ShoppingBag,
   Cpu,
   ArrowRight,
-  Mail,
-  CheckCircle,
-  X,
 } from 'lucide-react';
 
+import NewsletterSection from '../components/NewsletterSection';
 import '../styles/educacao.css';
 
 const temas = [
@@ -67,17 +62,6 @@ const artigos = [
 ];
 
 export default function EducacaoAmbiental() {
-  const [email, setEmail] = useState('');
-  const [newsletterAberta, setNewsletterAberta] =
-    useState(false);
-
-  function cadastrarNewsletter(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
-    setNewsletterAberta(true);
-  }
-
   function irParaArtigos() {
     document
       .getElementById('artigos-educativos')
@@ -86,12 +70,9 @@ export default function EducacaoAmbiental() {
 
   return (
     <main className="educacao-page container">
-
       {/* BANNER PRINCIPAL */}
-
       <section className="educacao-banner">
         <div className="educacao-banner-content">
-
           <span className="educacao-label">
             EDUCAÇÃO AMBIENTAL
           </span>
@@ -106,15 +87,11 @@ export default function EducacaoAmbiental() {
             Aprenda a transformar pequenos hábitos
             em grandes mudanças para o meio ambiente.
           </p>
-
         </div>
       </section>
 
-
       {/* TEMAS DE EDUCAÇÃO AMBIENTAL */}
-
       <section className="educacao-section">
-
         <div className="educacao-section-heading">
           <h2>
             Aprenda a cuidar do meio ambiente.
@@ -128,7 +105,6 @@ export default function EducacaoAmbiental() {
         </div>
 
         <div className="educacao-temas-grid">
-
           {temas.map((tema) => {
             const Icone = tema.icone;
 
@@ -137,7 +113,6 @@ export default function EducacaoAmbiental() {
                 className="educacao-tema-card"
                 key={tema.titulo}
               >
-
                 <img
                   src={`/assets/educacao/${tema.imagem}`}
                   alt={tema.titulo}
@@ -146,7 +121,6 @@ export default function EducacaoAmbiental() {
                 />
 
                 <div className="educacao-card-content">
-
                   <h3>
                     <Icone size={21} />
                     {tema.titulo}
@@ -162,22 +136,16 @@ export default function EducacaoAmbiental() {
                     Saiba mais
                     <ArrowRight size={16} />
                   </button>
-
                 </div>
               </article>
             );
           })}
-
         </div>
       </section>
 
-
       {/* SUSTENTABILIDADE E ENCHENTES */}
-
       <section className="educacao-enchentes">
-
         <div className="educacao-enchentes-content">
-
           <span className="educacao-label">
             SUSTENTABILIDADE E ENCHENTES
           </span>
@@ -204,21 +172,15 @@ export default function EducacaoAmbiental() {
             Entenda essa relação
             <ArrowRight size={18} />
           </button>
-
         </div>
-
       </section>
 
-
       {/* ARTIGOS E MATERIAIS EDUCATIVOS */}
-
       <section
         className="educacao-section"
         id="artigos-educativos"
       >
-
         <div className="educacao-section-heading">
-
           <span className="educacao-label">
             CONTEÚDOS EM DESTAQUE
           </span>
@@ -226,18 +188,14 @@ export default function EducacaoAmbiental() {
           <h2>
             Artigos e materiais educativos.
           </h2>
-
         </div>
 
         <div className="educacao-artigos-grid">
-
           {artigos.map((artigo) => (
-
             <article
               className="educacao-artigo-card"
               key={artigo.titulo}
             >
-
               <img
                 src={`/assets/educacao/${artigo.imagem}`}
                 alt={artigo.titulo}
@@ -246,7 +204,6 @@ export default function EducacaoAmbiental() {
               />
 
               <div className="educacao-card-content">
-
                 <h3>{artigo.titulo}</h3>
 
                 <p>{artigo.descricao}</p>
@@ -255,148 +212,14 @@ export default function EducacaoAmbiental() {
                   Ler artigo
                   <ArrowRight size={16} />
                 </span>
-
               </div>
-
             </article>
-
           ))}
-
         </div>
-
       </section>
 
-
-      {/* NEWSLETTER */}
-
-      <section className="educacao-newsletter">
-
-        <div className="educacao-newsletter-content">
-
-          <span className="educacao-label">
-            FIQUE POR DENTRO
-          </span>
-
-          <h2>
-            Cultive hábitos{' '}
-            <em>mais sustentáveis.</em>
-          </h2>
-
-          <p>
-            Fique por dentro de novos conteúdos,
-            dicas sustentáveis e novidades sobre
-            o meio ambiente em Porto Alegre.
-          </p>
-
-          <form
-            className="educacao-newsletter-form"
-            onSubmit={cadastrarNewsletter}
-          >
-
-            <div className="educacao-email-field">
-
-              <Mail size={20} />
-
-              <input
-                type="email"
-                placeholder="Seu endereço de e-mail"
-                aria-label="Seu endereço de e-mail"
-                value={email}
-                onChange={(event) =>
-                  setEmail(event.target.value)
-                }
-                required
-              />
-
-            </div>
-
-            <button
-              type="submit"
-              className="educacao-button"
-            >
-              Quero receber novidades
-              <ArrowRight size={18} />
-            </button>
-
-          </form>
-
-        </div>
-
-        <img
-          src="/assets/educacao/newsletter.webp"
-          alt="Envelope com folhas e símbolos de sustentabilidade"
-          className="educacao-newsletter-image"
-          loading="lazy"
-        />
-
-      </section>
-
-
-      {/* MODAL DA NEWSLETTER */}
-
-      {newsletterAberta && (
-
-        <div
-          className="educacao-modal-overlay"
-          onClick={() => setNewsletterAberta(false)}
-        >
-
-          <div
-            className="educacao-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="newsletter-titulo"
-            onClick={(event) =>
-              event.stopPropagation()
-            }
-          >
-
-            <button
-              type="button"
-              className="educacao-modal-close"
-              aria-label="Fechar"
-              onClick={() =>
-                setNewsletterAberta(false)
-              }
-            >
-              <X size={22} />
-            </button>
-
-            <div className="educacao-modal-icon">
-              <CheckCircle size={42} />
-            </div>
-
-            <h2 id="newsletter-titulo">
-              Obrigada por cultivar essa ideia!
-            </h2>
-
-            <p>
-              Seu interesse em receber novidades
-              sustentáveis faz a diferença.
-            </p>
-
-            <p>
-              O cadastro estará disponível após
-              a integração com nosso sistema.
-            </p>
-
-            <button
-              type="button"
-              className="educacao-button"
-              onClick={() =>
-                setNewsletterAberta(false)
-              }
-            >
-              Continuar explorando
-              <ArrowRight size={18} />
-            </button>
-
-          </div>
-
-        </div>
-
-      )}
-
+      {/* BOLETIM AMBIENTAL */}
+      <NewsletterSection />
     </main>
   );
 }
