@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   MapPin,
   Search,
@@ -14,10 +13,44 @@ import {
   MapContainer,
   TileLayer,
   ZoomControl,
+  Marker,
+  Popup,
 } from 'react-leaflet';
+import L from 'leaflet';
 
 import 'leaflet/dist/leaflet.css';
 import '../styles/ecopontos.css';
+
+const pinIcon = new L.Icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl:
+    'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'https://full-wakanda.onrender.com/api'
+)
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
+
+interface EcopontoItem {
+  id: string;
+  nome: string;
+  tipo: string;
+  endereco: string;
+  bairro: string;
+  horario?: string | null;
+  observacao?: string | null;
+  residuosAceitos: string[];
+  latitude?: number | null;
+  longitude?: number | null;
+}
 
 const assets = '/assets/ecopontos';
 
@@ -49,19 +82,6 @@ const categorias = [
   },
 ];
 
-const bairros = [
-  'Centro Histórico',
-  'Cidade Baixa',
-  'Bom Fim',
-  'Menino Deus',
-  'Restinga',
-  'Partenon',
-  'Tristeza',
-  'Sarandi',
-  'Lomba do Pinheiro',
-  'Rubem Berta',
-];
-
 const orientacoes = [
   {
     icone: Recycle,
@@ -81,38 +101,106 @@ const orientacoes = [
 ];
 
 export default function Ecopontos() {
+  const [todosEcopontos, setTodosEcopontos] = useState<EcopontoItem[]>([]);
+  const [resultados, setResultados] = useState<EcopontoItem[]>([]);
   const [bairro, setBairro] = useState('');
   const [residuo, setResiduo] = useState('');
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
   const [buscou, setBuscou] = useState(false);
 
-  function buscarEcopontos() {
-    // Futuramente: consultar a API do backend.
+  useEffect(() => {
+    async function carregarEcopontosIniciais() {
+      setCarregando(true);
+      setErro('');
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/ecopontos`);
+        if (!response.ok) {
+          throw new Error(`Erro HTTP ${response.status}`);
+        }
+        const data: EcopontoItem[] = await response.json();
+        setTodosEcopontos(data);
+        setResultados(data);
+      } catch {
+        setErro(
+          'Não foi possível carregar os ecopontos agora. Aguarde alguns segundos e recarregue.'
+        );
+      } finally {
+        setCarregando(false);
+      }
+    }
+
+    carregarEcopontosIniciais();
+  }, []);
+
+  const bairrosDisponiveis = useMemo(() => {
+    return Array.from(
+      new Set(todosEcopontos.map((item) => item.bairro).filter(Boolean))
+    ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [todosEcopontos]);
+
+  async function buscarEcopontos(
+    bairroFiltro = bairro,
+    residuoFiltro = residuo
+  ) {
     setBuscou(true);
+    setCarregando(true);
+    setErro('');
+
+    try {
+      const params = new URLSearchParams();
+      if (bairroFiltro) params.set('bairro', bairroFiltro);
+      if (residuoFiltro) params.set('residuo', residuoFiltro);
+
+      const query = params.toString();
+      const url = query
+        ? `${API_BASE_URL}/api/ecopontos?${query}`
+        : `${API_BASE_URL}/api/ecopontos`;
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Erro HTTP ${response.status}`);
+      }
+
+      const data: EcopontoItem[] = await response.json();
+      setResultados(data);
+    } catch {
+      setErro('Erro ao buscar ecopontos. Tente novamente.');
+    } finally {
+      setCarregando(false);
+    }
   }
 
   function limparFiltros() {
     setBairro('');
     setResiduo('');
     setBuscou(false);
+    setResultados(todosEcopontos);
   }
 
   function selecionarCategoria(categoria: string) {
     setResiduo(categoria);
-    setBuscou(false);
+    buscarEcopontos(bairro, categoria);
 
     document
       .getElementById('buscar-ecopontos')
       ?.scrollIntoView({ behavior: 'smooth' });
   }
 
+  const pontosNoMapa = resultados.filter(
+    (item) =>
+      typeof item.latitude === 'number' &&
+      !Number.isNaN(item.latitude) &&
+      typeof item.longitude === 'number' &&
+      !Number.isNaN(item.longitude)
+  );
+
   return (
     <main className="ecopontos-page">
-
       {/* BANNER PRINCIPAL */}
       <section className="container ecopontos-hero">
         <div className="ecopontos-banner">
           <div className="ecopontos-banner-content">
-
             <span className="section-label">
               DESCARTE CONSCIENTE
             </span>
@@ -128,7 +216,6 @@ export default function Ecopontos() {
               descartar seus resíduos corretamente
               em Porto Alegre.
             </p>
-
           </div>
         </div>
       </section>
@@ -146,10 +233,8 @@ export default function Ecopontos() {
         </p>
 
         <div className="ecopontos-layout">
-
           {/* FILTROS */}
           <aside className="ecopontos-filters">
-
             <div className="filter-heading">
               <SlidersHorizontal size={20} />
               <h3>Filtros</h3>
@@ -161,16 +246,13 @@ export default function Ecopontos() {
               <select
                 id="bairro"
                 value={bairro}
-                onChange={(event) => {
-                  setBairro(event.target.value);
-                  setBuscou(false);
-                }}
+                onChange={(event) => setBairro(event.target.value)}
               >
                 <option value="">
                   Todos os bairros
                 </option>
 
-                {bairros.map((item) => (
+                {bairrosDisponiveis.map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
@@ -186,10 +268,7 @@ export default function Ecopontos() {
               <select
                 id="residuo"
                 value={residuo}
-                onChange={(event) => {
-                  setResiduo(event.target.value);
-                  setBuscou(false);
-                }}
+                onChange={(event) => setResiduo(event.target.value)}
               >
                 <option value="">
                   Todos os resíduos
@@ -208,10 +287,11 @@ export default function Ecopontos() {
 
             <button
               className="ecopontos-button"
-              onClick={buscarEcopontos}
+              onClick={() => buscarEcopontos()}
+              disabled={carregando}
             >
               <Search size={18} />
-              Buscar ecopontos
+              {carregando ? 'Buscando...' : 'Buscar ecopontos'}
             </button>
 
             <button
@@ -220,15 +300,13 @@ export default function Ecopontos() {
             >
               Limpar filtros
             </button>
-
           </aside>
 
           {/* MAPA INTERATIVO */}
           <div className="ecopontos-map">
-
             <MapContainer
               center={[-30.0346, -51.2177]}
-              zoom={12}
+              zoom={11}
               zoomControl={false}
               scrollWheelZoom={false}
               className="leaflet-map"
@@ -240,52 +318,132 @@ export default function Ecopontos() {
 
               <ZoomControl position="topright" />
 
+              {pontosNoMapa.map((ponto) => (
+                <Marker
+                  key={ponto.id}
+                  position={[ponto.latitude!, ponto.longitude!]}
+                  icon={pinIcon}
+                >
+                  <Popup>
+                    <strong>{ponto.nome}</strong>
+                    <br />
+                    <span>
+                      {ponto.endereco} — {ponto.bairro}
+                    </span>
+                    {ponto.horario && (
+                      <>
+                        <br />
+                        <small>{ponto.horario}</small>
+                      </>
+                    )}
+                    {ponto.residuosAceitos?.length > 0 && (
+                      <>
+                        <br />
+                        <small>
+                          Aceita: {ponto.residuosAceitos.join(', ')}
+                        </small>
+                      </>
+                    )}
+                  </Popup>
+                </Marker>
+              ))}
             </MapContainer>
-
           </div>
 
           {/* RESULTADOS */}
           <aside className="ecopontos-results">
+            <h3>
+              Resultados {resultados.length > 0 ? `(${resultados.length})` : ''}
+            </h3>
 
-            <h3>Resultados</h3>
-
-            <div
-              className="results-empty"
-              aria-live="polite"
-            >
-              <div className="results-icon">
-                <MapPin size={32} />
+            {carregando ? (
+              <div
+                className="results-empty"
+                aria-live="polite"
+              >
+                <p>Carregando pontos de descarte...</p>
               </div>
+            ) : erro ? (
+              <div
+                className="results-empty"
+                aria-live="polite"
+              >
+                <p>{erro}</p>
+              </div>
+            ) : resultados.length === 0 ? (
+              <div
+                className="results-empty"
+                aria-live="polite"
+              >
+                <div className="results-icon">
+                  <MapPin size={32} />
+                </div>
 
-              <h4>
-                {buscou
-                  ? 'Consulta indisponível'
-                  : 'Encontre um ecoponto'}
-              </h4>
+                <h4>Nenhum ecoponto encontrado</h4>
 
-              <p>
-                {buscou
-                  ? 'A consulta estará disponível após a integração com a base de dados.'
-                  : 'Selecione os filtros e encontre locais adequados para descartar seus resíduos.'}
-              </p>
+                <p>
+                  Não encontramos pontos de descarte com os filtros
+                  selecionados.
+                </p>
 
-              {buscou && (bairro || residuo) && (
-                <small>
-                  {bairro || 'Todos os bairros'}
-                  {' · '}
-                  {residuo || 'Todos os resíduos'}
-                </small>
-              )}
-            </div>
-
+                {buscou && (bairro || residuo) && (
+                  <small>
+                    {bairro || 'Todos os bairros'}
+                    {' · '}
+                    {residuo || 'Todos os resíduos'}
+                  </small>
+                )}
+              </div>
+            ) : (
+              <div
+                className="results-list"
+                aria-live="polite"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  maxHeight: '420px',
+                  overflowY: 'auto',
+                }}
+              >
+                {resultados.map((item) => (
+                  <article
+                    key={item.id}
+                    style={{
+                      padding: '12px',
+                      borderRadius: '12px',
+                      border: '1px solid #d8e2dc',
+                      backgroundColor: '#fff',
+                    }}
+                  >
+                    <small style={{ color: '#2d6a4f', fontWeight: 600 }}>
+                      {item.tipo} · {item.bairro}
+                    </small>
+                    <h4 style={{ margin: '4px 0' }}>{item.nome}</h4>
+                    <p style={{ margin: '0 0 4px', fontSize: '0.9rem' }}>
+                      {item.endereco}
+                    </p>
+                    {item.horario && (
+                      <p style={{ margin: '0 0 4px', fontSize: '0.85rem' }}>
+                        <strong>Horário:</strong> {item.horario}
+                      </p>
+                    )}
+                    {item.residuosAceitos?.length > 0 && (
+                      <p style={{ margin: 0, fontSize: '0.85rem' }}>
+                        <strong>Aceita:</strong>{' '}
+                        {item.residuosAceitos.join(', ')}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
           </aside>
-
         </div>
       </section>
 
       {/* CATEGORIAS DE RESÍDUOS */}
       <section className="container ecopontos-categories">
-
         <h2>O que você precisa descartar?</h2>
 
         <p className="ecopontos-description">
@@ -294,7 +452,6 @@ export default function Ecopontos() {
         </p>
 
         <div className="residuos-grid">
-
           {categorias.map((item) => (
             <button
               key={item.titulo}
@@ -318,15 +475,12 @@ export default function Ecopontos() {
               </span>
             </button>
           ))}
-
         </div>
       </section>
 
       {/* ORIENTAÇÕES */}
       <section className="container ecopontos-guidelines">
-
         <div className="guidelines-banner">
-
           <h2>Antes de ir ao ecoponto</h2>
 
           <p className="guidelines-description">
@@ -335,7 +489,6 @@ export default function Ecopontos() {
           </p>
 
           <div className="guidelines-grid">
-
             {orientacoes.map((item) => {
               const Icone = item.icone;
 
@@ -354,11 +507,9 @@ export default function Ecopontos() {
                 </article>
               );
             })}
-
           </div>
         </div>
       </section>
-
     </main>
   );
 }

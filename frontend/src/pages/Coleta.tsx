@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Search,
   CalendarSearch,
@@ -8,9 +7,29 @@ import {
   Container,
   ArrowRight,
   TriangleAlert,
+  Clock,
+  Calendar,
 } from 'lucide-react';
 
 import '../styles/coleta.css';
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'https://full-wakanda.onrender.com/api'
+)
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
+
+interface ColetaItem {
+  id: string;
+  bairro: string;
+  tipo: string;
+  dias: string;
+  turno?: string | null;
+  horario?: string | null;
+  frequencia?: string | null;
+  observacao?: string | null;
+}
 
 const tiposColeta = [
   {
@@ -33,7 +52,7 @@ const tiposColeta = [
   },
 ];
 
-const bairros = [
+const bairrosFallback = [
   'Azenha',
   'Bom Fim',
   'Centro Histórico',
@@ -74,15 +93,68 @@ const volumes = [
 ];
 
 export default function Coleta() {
+  const [bairros, setBairros] = useState<string[]>(bairrosFallback);
   const [bairro, setBairro] = useState('');
   const [tipo, setTipo] = useState('');
+  const [resultados, setResultados] = useState<ColetaItem[]>([]);
+  const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState('');
   const [consultado, setConsultado] = useState(false);
 
-  function consultarColeta(
+  useEffect(() => {
+    async function carregarBairros() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/coletas`);
+        if (!response.ok) return;
+        const data: ColetaItem[] = await response.json();
+        const unicos = Array.from(
+          new Set(data.map((item) => item.bairro).filter(Boolean))
+        ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        if (unicos.length > 0) {
+          setBairros(unicos);
+        }
+      } catch {
+        // Mantém fallback caso a API demore a responder
+      }
+    }
+
+    carregarBairros();
+  }, []);
+
+  async function consultarColeta(
     event: React.FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
+    if (!bairro) return;
+
     setConsultado(true);
+    setCarregando(true);
+    setErro('');
+
+    try {
+      const params = new URLSearchParams();
+      params.set('bairro', bairro);
+      if (tipo) params.set('tipo', tipo);
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/coletas?${params.toString()}`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Erro HTTP ${response.status}`);
+      }
+
+      const data: ColetaItem[] = await response.json();
+      setResultados(data);
+    } catch {
+      setResultados([]);
+      setErro(
+        'Não foi possível carregar os horários de coleta agora. Tente novamente em instantes.'
+      );
+    } finally {
+      setCarregando(false);
+    }
   }
 
   function selecionarTipo(titulo: string) {
@@ -96,9 +168,7 @@ export default function Coleta() {
 
   return (
     <main className="coleta-page container">
-
       {/* BANNER PRINCIPAL */}
-
       <section className="coleta-banner">
         <div className="coleta-banner-content">
           <span className="coleta-label">
@@ -119,9 +189,7 @@ export default function Coleta() {
         </div>
       </section>
 
-
       {/* CONSULTA DE COLETA */}
-
       <section
         className="coleta-section"
         id="consulta-coleta"
@@ -192,57 +260,111 @@ export default function Coleta() {
           <button
             type="submit"
             className="coleta-button"
+            disabled={carregando}
           >
             <Search size={19} />
-            Consultar coleta
+            {carregando ? 'Consultando...' : 'Consultar coleta'}
           </button>
         </form>
 
-
         {/* RESULTADOS */}
-
         <div className="coleta-results">
           <h3>Resultados da consulta</h3>
 
-          <div
-            className="coleta-empty-state"
-            aria-live="polite"
-          >
-            <div className="coleta-empty-icon">
-              <CalendarSearch size={32} />
+          {!consultado ? (
+            <div
+              className="coleta-empty-state"
+              aria-live="polite"
+            >
+              <div className="coleta-empty-icon">
+                <CalendarSearch size={32} />
+              </div>
+
+              <h4>Consulte os horários de coleta</h4>
+
+              <p>
+                Selecione o seu bairro e o tipo de coleta
+                para descobrir os dias e horários
+                disponíveis.
+              </p>
             </div>
+          ) : carregando ? (
+            <div
+              className="coleta-empty-state"
+              aria-live="polite"
+            >
+              <p>Buscando horários para {bairro}...</p>
+            </div>
+          ) : erro ? (
+            <div
+              className="coleta-empty-state"
+              aria-live="polite"
+            >
+              <p>{erro}</p>
+            </div>
+          ) : resultados.length === 0 ? (
+            <div
+              className="coleta-empty-state"
+              aria-live="polite"
+            >
+              <div className="coleta-empty-icon">
+                <CalendarSearch size={32} />
+              </div>
 
-            {consultado ? (
-              <>
-                <h4>Consulta selecionada</h4>
+              <h4>Nenhum horário encontrado</h4>
 
-                <p>
-                  {bairro} — {tipo || 'Todos os tipos'}
-                </p>
+              <p>
+                Não encontramos registros para {bairro}
+                {tipo ? ` (${tipo})` : ''}. Tente selecionar "Todos os tipos".
+              </p>
+            </div>
+          ) : (
+            <div
+              className="coleta-types-grid"
+              aria-live="polite"
+            >
+              {resultados.map((item) => (
+                <article
+                  className="coleta-type-card"
+                  key={item.id}
+                >
+                  <span className="coleta-label">{item.bairro}</span>
+                  <h3>{item.tipo}</h3>
 
-                <p>
-                  Os horários estarão disponíveis após
-                  a integração com a base de dados.
-                </p>
-              </>
-            ) : (
-              <>
-                <h4>Consulte os horários de coleta</h4>
+                  <p>
+                    <Calendar
+                      size={16}
+                      style={{ display: 'inline', marginRight: 6 }}
+                    />
+                    <strong>Dias:</strong> {item.dias}
+                  </p>
 
-                <p>
-                  Selecione o seu bairro e o tipo de coleta
-                  para descobrir os dias e horários
-                  disponíveis.
-                </p>
-              </>
-            )}
-          </div>
+                  {(item.turno || item.horario) && (
+                    <p>
+                      <Clock
+                        size={16}
+                        style={{ display: 'inline', marginRight: 6 }}
+                      />
+                      <strong>Turno/Horário:</strong>{' '}
+                      {item.turno || item.horario}
+                    </p>
+                  )}
+
+                  {item.frequencia && (
+                    <p>
+                      <strong>Frequência:</strong> {item.frequencia}
+                    </p>
+                  )}
+
+                  {item.observacao && <p>{item.observacao}</p>}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-
       {/* TIPOS DE COLETA */}
-
       <section className="coleta-section">
         <div className="coleta-section-heading">
           <h2>Conheça os tipos de coleta</h2>
@@ -286,9 +408,7 @@ export default function Coleta() {
         </div>
       </section>
 
-
       {/* INDICADORES DA EDA */}
-
       <section className="coleta-section">
         <div className="coleta-section-heading">
           <h2>A coleta em Porto Alegre em números</h2>
@@ -323,13 +443,9 @@ export default function Coleta() {
           Porto Alegre e SNIS/SINIR. Valores aproximados.
         </p>
 
-
         {/* GRÁFICOS */}
-
         <div className="coleta-charts-grid">
-
           {/* GRÁFICO DE BARRAS */}
-
           <article className="coleta-chart-card">
             <h3>Volume diário de resíduos</h3>
             <p>Toneladas por dia</p>
@@ -374,9 +490,7 @@ export default function Coleta() {
             </div>
           </article>
 
-
           {/* GRÁFICO DE ROSCA */}
-
           <article className="coleta-chart-card">
             <h3>Aproveitamento dos recicláveis</h3>
 
@@ -410,9 +524,7 @@ export default function Coleta() {
         </div>
       </section>
 
-
       {/* BANNER DE CONSCIENTIZAÇÃO */}
-
       <section className="coleta-awareness">
         <div className="coleta-awareness-content">
           <h2>
@@ -441,7 +553,6 @@ export default function Coleta() {
           className="coleta-awareness-image"
         />
       </section>
-
     </main>
   );
 }
