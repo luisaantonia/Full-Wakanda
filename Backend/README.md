@@ -1,8 +1,3 @@
-Entendi! Para o GitHub renderizar o `README.md` logo embaixo da lista de arquivos **quando alguém clicar na pasta do back-end** (assim como faz em `frontend/README.md`), basta colocar o arquivo **`README.md` dentro da pasta do back-end** (ex.: `Backend/README.md` ou `backend/README.md`, seguindo o padrão da pasta do front) — e sem as badges coloridas no topo.
-
-Aqui está o código completo do `README.md` da pasta do back-end, já limpo, sem badges e no estilo da sua documentação:
-
-```markdown
 # RECYCL.AI — Back-end
 
 > API, persistência em banco de dados e inteligência artificial para uma Porto Alegre mais consciente.
@@ -148,8 +143,8 @@ Backend/
 ├── .env
 ├── .env.example
 ├── README.md
-└── requirements.txt
-
+├── requirements.txt
+└── seed_mysql.py
 ```
 
 ---
@@ -160,9 +155,9 @@ Backend/
 
 Antes de executar o back-end, certifique-se de possuir:
 
-* Python 3.10 ou superior.
-* Ambiente virtual (`venv` / `.venv`) e `pip`.
-* Servidor MySQL ativo com o banco `recycl_ai` configurado.
+- Python 3.10 ou superior.
+- Ambiente virtual (`venv` / `.venv`) e `pip`.
+- Servidor MySQL ativo com o banco `recycl_ai` configurado.
 
 ### 1. Acessar a pasta do back-end
 
@@ -170,49 +165,41 @@ Abra o terminal na pasta do back-end:
 
 ```bash
 cd Backend
-
 ```
 
 ### 2. Ativar o ambiente virtual e instalar dependências
 
 ```bash
 pip install -r requirements.txt
-
 ```
 
 ### 3. Configurar as variáveis de ambiente
 
 Crie o arquivo `.env` a partir do `.env.example` e preencha as credenciais do MySQL e a chave da API do Gemini (`GEMINI_API_KEY`).
 
-### 4. Executar o servidor
+### 4. Popular o banco de dados (opcional)
+
+```bash
+python seed_mysql.py
+```
+
+### 5. Executar o servidor
 
 ```bash
 uvicorn app.main:app --reload
-
 ```
 
-### 5. Acessar a API e a documentação interativa
+### 6. Acessar a API e a documentação interativa
 
-A aplicação roda localmente em:
-
-```text
-[http://127.0.0.1:8000](http://127.0.0.1:8000)
-
-```
-
-A documentação interativa do FastAPI fica disponível em:
-
-```text
-[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-
-```
+- **API local:** `http://127.0.0.1:8000`
+- **Documentação interativa (Swagger):** `http://127.0.0.1:8000/docs`
 
 ---
 
 ## Endpoints principais
 
 | Método | Rota | Descrição |
-| --- | --- | --- |
+|---|---|---|
 | `GET` | `/api/ecopontos` | Lista ecopontos com filtros opcionais por `bairro` e `residuo` |
 | `GET` | `/api/coletas` | Consulta coletas por `bairro` (obrigatório) e `tipo` (opcional) |
 | `GET` | `/api/artigos` | Lista artigos publicados sem o conteúdo completo |
@@ -226,21 +213,21 @@ A documentação interativa do FastAPI fica disponível em:
 
 ### Etapas concluídas
 
-* [x] Estruturação da API com FastAPI e Uvicorn.
-* [x] Configuração de CORS e comunicação com o front-end.
-* [x] Modelagem das tabelas no MySQL com SQLAlchemy.
-* [x] Migração dos endpoints de ecopontos, coletas e artigos para o MySQL.
-* [x] Persistência de inscrições da newsletter na tabela `newsletter_inscritos`.
-* [x] Integração do assistente Recy com Google Gemini e dados do banco.
-* [x] Implementação de rate limit no endpoint do assistente.
+- [x] Estruturação da API com FastAPI e Uvicorn.
+- [x] Configuração de CORS e comunicação com o front-end.
+- [x] Modelagem das tabelas no MySQL com SQLAlchemy.
+- [x] Migração dos endpoints de ecopontos, coletas e artigos para o MySQL.
+- [x] Persistência de inscrições da newsletter na tabela `newsletter_inscritos`.
+- [x] Integração do assistente Recy com Google Gemini e dados do banco.
+- [x] Implementação de rate limit no endpoint do assistente.
 
 ### Próximas etapas
 
-* [ ] Limpeza de registros de teste na tabela `newsletter_inscritos`.
-* [ ] Conexão do disparo de newsletter com o webhook do n8n.
-* [ ] Revisão de variáveis de ambiente para produção.
-* [ ] Testes completos de carga e validação de respostas.
-* [ ] Deploy da API.
+- [ ] Limpeza de registros de teste na tabela `newsletter_inscritos`.
+- [ ] Conexão do disparo de newsletter com o webhook do n8n.
+- [ ] Revisão de variáveis de ambiente para produção.
+- [ ] Testes completos de carga e validação de respostas.
+- [ ] Deploy da API.
 
 ---
 
@@ -257,7 +244,7 @@ A automação externa de disparo de e-mails da newsletter será conectada assim 
 ## Equipe e desenvolvimento
 
 | Informação | Descrição |
-| --- | --- |
+|---|---|
 | Projeto | RECYCL.AI |
 | Equipe | Full Wakanda |
 | Programa | Geração Caldeira 2026 |
@@ -271,12 +258,12 @@ A automação externa de disparo de e-mails da newsletter será conectada assim 
 
 Contribuições para o projeto:
 
-* Estruturação da API em FastAPI.
-* Modelagem e migração do banco de dados para MySQL com SQLAlchemy.
-* Adaptação dos endpoints de ecopontos, coletas e artigos para o banco relacional.
-* Persistência de cadastros da newsletter no MySQL.
-* Integração do assistente virtual Recy ao banco de dados e ao Google Gemini.
-* Documentação técnica do back-end.
+- Estruturação da API em FastAPI.
+- Modelagem e migração do banco de dados para MySQL com SQLAlchemy.
+- Adaptação dos endpoints de ecopontos, coletas e artigos para o banco relacional.
+- Persistência de cadastros da newsletter no MySQL.
+- Integração do assistente virtual Recy com Google Gemini e controle de rate limit.
+- Documentação técnica do back-end.
 
 O RECYCL.AI é um projeto desenvolvido em colaboração com a equipe Full Wakanda, unindo conhecimentos em tecnologia, análise de dados, inteligência artificial e sustentabilidade para a construção de soluções de impacto socioambiental.
 
@@ -290,6 +277,8 @@ Por meio da informação, da educação ambiental, dos dados e da inteligência 
 
 ---
 
+<div align="center">
+
 ### Pequenas atitudes, grandes transformações.
 
 **RECYCL.AI**
@@ -300,6 +289,4 @@ Por meio da informação, da educação ambiental, dos dados e da inteligência 
 
 Desenvolvido em colaboração, com propósito e inovação.
 
-### Onde salvar para aparecer igual ao front-end
-
-* Salve esse arquivo como **`README.md` dentro da pasta do back-end** no repositório (ex.: `backend/README.md` ou `Backend/README.md`).
+</div>
