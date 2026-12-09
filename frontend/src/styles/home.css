@@ -1,0 +1,939 @@
+
+/* ========================================
+   RECYCL.AI — HOME
+======================================== */
+
+.home {
+  --home-creme: #F7F5EB;
+  --home-titulo: #17251A;
+  --home-oliva: #77934D;
+  --home-verde-folha: #41663A;
+  --home-card: #E7ECDE;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--home-creme);
+}
+
+.section-label {
+  display: block;
+  font-family: var(--fonte-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--verde-principal);
+  margin-bottom: 12px;
+}
+
+.home h1,
+.home h2 {
+  font-family: var(--fonte-titulo);
+  color: var(--home-titulo);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.home h2 {
+  font-size: 44px;
+}
+
+.home h1 em,
+.home h2 em {
+  color: var(--home-oliva);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--verde-principal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.home-button:hover {
+  background: var(--verde-hover);
+  transform: translateY(-2px);
+}
+
+.home-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--verde-principal);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.home-text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   HERO — BANNER PRINCIPAL
+======================================== */
+
+.home-hero {
+  position: relative;
+  max-width: 1440px;
+  min-height: 560px;
+  margin: 0 auto;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/home/orla.svg')
+    center / cover no-repeat;
+  z-index: -1;
+}
+
+.hero-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 560px;
+  padding: 60px 80px 100px;
+  gap: 40px;
+}
+
+/* Painel verde original */
+
+.hero-content {
+  position: relative;
+  width: 52%;
+  max-width: 660px;
+  padding: 36px 38px;
+  background: url('/assets/home/fundo-verde.png')
+    center / 110% 110% no-repeat;
+  border-radius: 24px;
+  z-index: 3;
+}
+
+.hero-content .section-label {
+  color: #17251A;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-content h1 {
+  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 em {
+  color: var(--home-verde-folha);
+  font-weight: 600;
+}
+
+.hero-content p {
+  max-width: 550px;
+  color: #FFFFFF;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content .home-button {
+  background: #14532D;
+  padding: 13px 22px;
+}
+
+
+/* ========================================
+   MASCOTE E PONTO DE LUZ
+======================================== */
+
+.hero-mascot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44%;
+  min-height: 420px;
+  isolation: isolate;
+}
+
+.hero-recy {
+  position: relative;
+  width: 390px;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.mascot-light {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 150px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(205, 255, 235, 0.95) 0%,
+    rgba(160, 230, 210, 0.7) 25%,
+    rgba(110, 210, 185, 0.3) 50%,
+    transparent 75%
+  );
+  filter: blur(18px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+/* Ondulação inferior do Hero */
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 110px;
+  fill: var(--home-creme);
+  z-index: 4;
+  pointer-events: none;
+}
+
+
+/* ========================================
+   SOBRE O PROJETO
+======================================== */
+
+.home-about {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: center;
+  gap: 72px;
+  padding-top: 60px;
+  padding-bottom: 70px;
+}
+
+.about-images {
+  position: relative;
+  min-height: 370px;
+}
+
+.about-image-primary {
+  position: relative;
+  width: 74%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: -5px 6px 0 #4B815A;
+  z-index: 1;
+}
+
+.about-image-secondary {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: -4px 5px 0 #4B815A;
+  z-index: 2;
+}
+
+.about-content h2 {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--texto);
+  margin-bottom: 20px;
+}
+
+
+/* ========================================
+   FUNCIONALIDADES
+======================================== */
+
+.home-features {
+  padding-top: 10px;
+  padding-bottom: 85px;
+}
+
+.features-heading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.heading-lines {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.heading-lines::before,
+.heading-lines::after {
+  content: '';
+  width: 110px;
+  height: 1px;
+  background: #527B5C;
+}
+
+.features-heading h2 {
+  font-size: 44px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 285px;
+  padding: 28px 24px 22px;
+  background: var(--home-card);
+  border: 1px solid #E0E6D8;
+  border-radius: 20px;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.1);
+}
+
+.feature-card img {
+  width: 110px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 14px;
+}
+
+.feature-card h3 {
+  max-width: 150px;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--verde-principal);
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  max-width: 220px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto);
+  margin-bottom: 18px;
+}
+
+.feature-arrow {
+  color: var(--verde-principal);
+  margin-top: auto;
+}
+
+
+/* ========================================
+   SUSTENTABILIDADE E ENCHENTES
+======================================== */
+
+.home-sustainability {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.sustainability-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 530px;
+  padding: 120px 80px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #10482A 0%,
+      #10482A 30%,
+      rgba(16, 72, 42, 0.85) 40%,
+      rgba(16, 72, 42, 0.2) 60%,
+      transparent 75%
+    ),
+    url('/assets/home/enchente.svg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.sustainability-content {
+  position: relative;
+  max-width: 610px;
+  z-index: 2;
+}
+
+.sustainability-content .section-label {
+  color: #E7EFE3;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.sustainability-content h2 {
+  font-size: 44px;
+  color: #FFFFFF;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.sustainability-content p {
+  max-width: 550px;
+  color: #F1F5EF;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.sustainability-button {
+  background: #A8D5B5;
+  color: #14532D;
+  font-weight: 600;
+  padding: 12px 28px;
+}
+
+.sustainability-button:hover {
+  background: #C4E5CB;
+}
+
+
+/* Ondulações superior e inferior */
+
+.sustainability-wave-top,
+.sustainability-wave-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  fill: var(--home-creme);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sustainability-wave-top {
+  top: -1px;
+}
+
+.sustainability-wave-bottom {
+  bottom: -1px;
+}
+
+
+/* ========================================
+   BOLETIM AMBIENTAL
+======================================== */
+
+.home-newsletter {
+  padding-top: 30px;
+  padding-bottom: 50px;
+}
+
+.newsletter-banner {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  align-items: center;
+  gap: 36px;
+  background: transparent;
+}
+
+.newsletter-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding-right: 30px;
+  border-right: 1px solid #D5DED0;
+}
+
+.newsletter-image {
+  width: 240px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.newsletter-content h2 {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.newsletter-content p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.newsletter-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 13px 20px;
+  border: 1px solid #B9C5B6;
+  border-radius: 50px;
+  color: var(--verde-principal);
+}
+
+.newsletter-input svg {
+  flex-shrink: 0;
+}
+
+.newsletter-input input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.newsletter-input:focus-within {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 2px;
+}
+
+.newsletter-form .home-button {
+  min-width: 260px;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   MODAL DA NEWSLETTER
+======================================== */
+
+.newsletter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+.newsletter-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 48px 36px;
+  background: var(--home-creme);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: modalEntrada 0.25s ease;
+}
+
+.newsletter-modal > svg {
+  color: var(--verde-principal);
+}
+
+.newsletter-modal h2 {
+  font-size: 32px;
+}
+
+.newsletter-modal p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.newsletter-modal small {
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--verde-principal);
+}
+
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1200px) {
+  .hero-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .hero-content {
+    padding: 30px;
+    width: 55%;
+  }
+
+  .hero-recy {
+    width: 330px;
+  }
+
+  .home-about {
+    gap: 48px;
+  }
+
+  .feature-card {
+    padding: 24px 16px;
+  }
+
+  .newsletter-form {
+    flex-wrap: wrap;
+  }
+
+  .newsletter-input {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .home h2 {
+    font-size: 36px;
+  }
+
+  .hero-container {
+    padding: 40px 32px 100px;
+    gap: 20px;
+  }
+
+  .hero-content {
+    width: 58%;
+    padding: 24px;
+  }
+
+  .hero-mascot {
+    width: 40%;
+    min-height: 350px;
+  }
+
+  .hero-recy {
+    width: 300px;
+  }
+
+  .home-about {
+    gap: 32px;
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .about-images {
+    min-height: 320px;
+  }
+
+  .about-image-primary {
+    height: 250px;
+  }
+
+  .about-image-secondary {
+    height: 170px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sustainability-banner {
+    padding: 100px 40px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    padding: 30px 20px 80px;
+    gap: 10px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .hero-mascot {
+    width: 100%;
+    min-height: 300px;
+  }
+
+  .hero-recy {
+    width: 260px;
+  }
+
+  .mascot-light {
+    width: 280px;
+    height: 100px;
+  }
+
+  .hero-wave {
+    height: 65px;
+  }
+
+  .home-about {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+    padding-bottom: 50px;
+  }
+
+  .home-features {
+    padding-bottom: 50px;
+  }
+
+  .heading-lines {
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .heading-lines::before,
+  .heading-lines::after {
+    width: 30px;
+  }
+
+  .features-grid {
+    gap: 14px;
+  }
+
+  .feature-card {
+    min-height: 260px;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+  }
+
+  .feature-card p {
+    font-size: 13px;
+  }
+
+  .sustainability-banner {
+    min-height: 440px;
+    padding: 85px 28px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(16, 72, 42, 0.98),
+        rgba(16, 72, 42, 0.65)
+      ),
+      url('/assets/home/enchente.svg');
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .sustainability-wave-top,
+  .sustainability-wave-bottom {
+    height: 60px;
+  }
+
+  .newsletter-banner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .newsletter-illustration {
+    min-height: auto;
+    padding: 0;
+    border-right: none;
+  }
+
+  .newsletter-image {
+    width: 180px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .newsletter-form .home-button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .home h2 {
+    font-size: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 29px;
+  }
+
+  .hero-content .section-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .about-images {
+    min-height: 250px;
+  }
+
+  .about-image-primary {
+    height: 200px;
+  }
+
+  .about-image-secondary {
+    height: 140px;
+  }
+
+  .feature-card {
+    padding: 20px 12px;
+  }
+
+  .feature-card img {
+    width: 85px;
+    height: 80px;
+  }
+
+  .newsletter-modal {
+    padding: 40px 24px;
+  }
+}
+
+
+/* REFINAMENTO DO HERO */
+
+@media (min-width: 1201px) {
+  .hero-content {
+    width: 52%;
+    max-width: 660px;
+    padding: 28px 30px;
+    background-size: 110% 110%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(36px, 3.2vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-content h1 em {
+    white-space: nowrap;
+    color: #41663A;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .hero-recy {
+    width: 460px;
+    max-height: 480px;
+  }
+
+  .mascot-light {
+    width: 75%;
+    height: 110px;
+    bottom: 15px;
+    filter: blur(15px);
+  }
+}
+
+.hero-content h1 em {
+  color: #345A26;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* AJUSTE PARA TELAS GRANDES */
+
+.home-hero,
+.home-sustainability {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-container {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1440px) {
+  .hero-container {
+    min-height: 600px;
+  }
+
+  .sustainability-banner {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}

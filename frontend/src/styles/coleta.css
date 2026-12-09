@@ -1,0 +1,829 @@
+
+/* ========================================
+   RECYCL.AI — COLETA DE RESÍDUOS
+======================================== */
+
+.coleta-page.container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 14px 5% 60px;
+  box-sizing: border-box;
+}
+
+.coleta-page {
+  --coleta-verde: #14532D;
+  --coleta-claro: #E7EFE3;
+  --coleta-borda: #D5DED0;
+  --coleta-texto: #374151;
+  --coleta-titulo: #17251A;
+}
+
+.coleta-page h1,
+.coleta-page h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.coleta-page button,
+.coleta-page select {
+  font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
+
+.coleta-banner {
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+  padding: 48px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #D5E5D0 0%,
+      rgba(213, 229, 208, 0.95) 25%,
+      rgba(213, 229, 208, 0.65) 40%,
+      rgba(213, 229, 208, 0.15) 60%,
+      transparent 75%
+    ),
+    url('/assets/coleta/banner.webp');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.coleta-banner-content {
+  max-width: 680px;
+}
+
+.coleta-label {
+  display: block;
+  color: #14532D;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 24px;
+}
+
+.coleta-banner h1 {
+  color: #17251A;
+  font-size: clamp(36px, 3.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.coleta-banner h1 em {
+  color: #14532D;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.coleta-banner p {
+  max-width: 490px;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.coleta-section {
+  margin-top: 60px;
+  scroll-margin-top: 120px;
+}
+
+.coleta-section-heading {
+  margin-bottom: 28px;
+}
+
+.coleta-section-heading h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #14532D;
+  margin-bottom: 12px;
+}
+
+.coleta-section-heading p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+
+/* ========================================
+   FORMULÁRIO DE CONSULTA
+======================================== */
+
+.coleta-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  align-items: end;
+  gap: 24px;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+}
+
+.coleta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.coleta-field label {
+  color: #14532D;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.coleta-field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #D5DED0;
+  border-radius: 8px;
+  background: #F8FAF6;
+  color: #374151;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+}
+
+.coleta-field select:focus {
+  border-color: #14532D;
+  outline: 2px solid #D5E5D0;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.coleta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 50px;
+  background: #14532D;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.coleta-button:hover {
+  background: #1D6940;
+  transform: translateY(-2px);
+}
+
+.coleta-button:focus-visible,
+.coleta-text-link:focus-visible {
+  outline: 2px solid #14532D;
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   RESULTADOS DA CONSULTA
+======================================== */
+
+.coleta-results {
+  min-height: 390px;
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.coleta-results > h3 {
+  color: #14532D;
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #D5DED0;
+}
+
+.coleta-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+}
+
+.coleta-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #E7EFE3;
+  color: #14532D;
+}
+
+.coleta-empty-state h4 {
+  color: #14532D;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.coleta-empty-state p {
+  max-width: 600px;
+  color: #6B7280;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   TIPOS DE COLETA
+======================================== */
+
+.coleta-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.coleta-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 245px;
+  padding: 24px;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.coleta-type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.08);
+}
+
+.coleta-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: #E7EFE3;
+  color: #14532D;
+  margin-bottom: 18px;
+}
+
+.coleta-type-card h3 {
+  color: #14532D;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.coleta-type-card p {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.coleta-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin-top: auto;
+  border: none;
+  background: transparent;
+  color: #14532D;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coleta-text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   INDICADORES DA EDA
+======================================== */
+
+.coleta-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.coleta-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 160px;
+  padding: 24px;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.coleta-stat-card > svg {
+  color: #14532D;
+  margin-bottom: 10px;
+}
+
+.coleta-stat-card strong {
+  color: #14532D;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.coleta-stat-card p {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.coleta-source {
+  color: #6B7280;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+
+/* ========================================
+   CARDS DOS GRÁFICOS
+======================================== */
+
+.coleta-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.coleta-chart-card {
+  min-width: 0;
+  min-height: 390px;
+  padding: 26px;
+  border: 1px solid #D5DED0;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.coleta-chart-card h3 {
+  color: #14532D;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.coleta-chart-card > p {
+  color: #6B7280;
+  font-size: 15px;
+}
+
+
+/* ========================================
+   GRÁFICO DE BARRAS
+======================================== */
+
+.coleta-bar-chart {
+  display: flex;
+  gap: 14px;
+  height: 255px;
+  margin-top: 36px;
+  padding-bottom: 30px;
+}
+
+.coleta-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-shrink: 0;
+  width: 36px;
+  color: #6B7280;
+  font-size: 11px;
+}
+
+.coleta-chart-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid #D5DED0;
+}
+
+.coleta-grid-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to top,
+    #E5E7EB 0,
+    #E5E7EB 1px,
+    transparent 1px,
+    transparent 20%
+  );
+  pointer-events: none;
+}
+
+.coleta-bar-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 28%;
+  height: 100%;
+}
+
+.coleta-bar {
+  position: relative;
+  width: 76%;
+  max-width: 105px;
+  background: #427657;
+  border-radius: 3px 3px 0 0;
+  transition: background 0.2s ease;
+}
+
+.coleta-bar:hover {
+  background: #14532D;
+}
+
+.coleta-bar > span {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #374151;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.coleta-bar-column > small {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #6B7280;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   GRÁFICO DE ROSCA
+======================================== */
+
+.coleta-donut-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.coleta-donut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #14532D 0% 14.5%,
+    #79A483 14.5% 100%
+  );
+}
+
+.coleta-donut-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.coleta-donut-center strong {
+  color: #14532D;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.coleta-donut-center span {
+  color: #6B7280;
+  font-size: 13px;
+}
+
+.coleta-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.coleta-chart-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #374151;
+  font-size: 12px;
+}
+
+.coleta-chart-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.legend-recolhidos {
+  background: #14532D;
+}
+
+.legend-descartados {
+  background: #79A483;
+}
+
+
+/* ========================================
+   BANNER DE CONSCIENTIZAÇÃO
+======================================== */
+
+.coleta-awareness {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 280px;
+  margin-top: 70px;
+  padding: 32px 48px;
+  border-radius: 16px;
+  background: #E7EFE3;
+  overflow: hidden;
+}
+
+.coleta-awareness-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.coleta-awareness h2 {
+  color: #14532D;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.coleta-awareness p {
+  color: #374151;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.coleta-awareness-image {
+  display: block;
+  width: 390px;
+  height: 260px;
+  max-width: 42%;
+  object-fit: contain;
+}
+
+
+/* ========================================
+   TELAS GRANDES
+======================================== */
+
+@media (min-width: 1440px) {
+  .coleta-banner {
+    min-height: 440px;
+    padding: 56px;
+  }
+
+  .coleta-form {
+    grid-template-columns: 1fr 1fr 280px;
+  }
+
+  .coleta-chart-card {
+    min-height: 410px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+  .coleta-banner {
+    padding: 36px;
+    min-height: 360px;
+  }
+
+  .coleta-banner-content {
+    max-width: 60%;
+  }
+
+  .coleta-banner h1 {
+    font-size: 38px;
+  }
+
+  .coleta-banner p {
+    font-size: 16px;
+  }
+
+  .coleta-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .coleta-form > button {
+    grid-column: 1 / -1;
+  }
+
+  .coleta-types-grid,
+  .coleta-stats-grid {
+    gap: 16px;
+  }
+
+  .coleta-type-card,
+  .coleta-stat-card {
+    padding: 20px;
+  }
+
+  .coleta-chart-card {
+    padding: 20px;
+  }
+
+  .coleta-awareness {
+    padding: 32px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+  .coleta-page.container {
+    padding: 12px 20px 40px;
+  }
+
+  .coleta-banner {
+    min-height: 360px;
+    padding: 28px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(213, 229, 208, 0.98),
+        rgba(213, 229, 208, 0.75)
+      ),
+      url('/assets/coleta/banner.webp');
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .coleta-banner-content {
+    max-width: 100%;
+  }
+
+  .coleta-banner h1 {
+    font-size: 34px;
+  }
+
+  .coleta-label {
+    margin-bottom: 16px;
+  }
+
+  .coleta-section {
+    margin-top: 40px;
+  }
+
+  .coleta-section-heading h2 {
+    font-size: 27px;
+  }
+
+  .coleta-section-heading p {
+    font-size: 15px;
+  }
+
+  .coleta-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .coleta-results {
+    min-height: 320px;
+    padding: 20px;
+  }
+
+  .coleta-empty-state {
+    min-height: 230px;
+    padding: 20px 0;
+  }
+
+  .coleta-types-grid,
+  .coleta-stats-grid,
+  .coleta-charts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .coleta-type-card {
+    min-height: auto;
+  }
+
+  .coleta-stat-card {
+    min-height: 140px;
+  }
+
+  .coleta-awareness {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    margin-top: 40px;
+    gap: 20px;
+  }
+
+  .coleta-awareness h2 {
+    font-size: 30px;
+  }
+
+  .coleta-awareness p {
+    font-size: 15px;
+  }
+
+  .coleta-awareness-image {
+    align-self: center;
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .coleta-banner {
+    padding: 24px;
+  }
+
+  .coleta-banner h1 {
+    font-size: 30px;
+  }
+
+  .coleta-chart-card {
+    padding: 18px;
+  }
+
+  .coleta-donut {
+    width: 190px;
+    height: 190px;
+  }
+
+  .coleta-bar-column > small {
+    font-size: 10px;
+  }
+}
