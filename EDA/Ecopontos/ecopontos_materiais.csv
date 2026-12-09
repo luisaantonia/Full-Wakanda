@@ -1,0 +1,7 @@
+﻿material;limite_quantidade;unidade_medida;periodicidade_limite;abrangencia;id_material;possui_limite
+Resíduos da construção civil;0.5;m³;Por dia;Geral;MAT001;True
+Resíduos de manejo da vegetação;1.0;m³;Por dia;Geral;MAT002;True
+Resíduos recicláveis;;;Sem limite;Geral;MAT003;False
+Resíduos especiais volumosos;1.0;m³;Por dia;Geral;MAT004;True
+Pneus;4.0;Unidades;Por pessoa por dia;Geral;MAT005;True
+Gesso;1.0;m³;Por pessoa;Unidades específicas;MAT006;True
