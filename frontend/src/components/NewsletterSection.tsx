@@ -60,10 +60,16 @@ export default function NewsletterSection() {
 
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        throw new Error(data.detail || 'Não foi possível concluir a inscrição.');
-      }
+            if (!response.ok) {
+        if (response.status === 409) {
+          throw new Error('E-mail já cadastrado.');
+        }
 
+        const data = await response.json().catch(() => null);
+        throw new Error(
+          data?.detail || 'Não foi possível concluir a inscrição.'
+        );
+      }
       setMensagemSucesso(
         data.mensagem || 'Inscrição realizada com sucesso! 🌱'
       );
