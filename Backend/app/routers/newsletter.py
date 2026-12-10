@@ -1,10 +1,15 @@
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+import json
+import logging
+import urllib.request
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, status
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 
-from app.config import N8N_API_KEY
+from app.config import N8N_API_KEY, N8N_WEBHOOK_URL
 from app.database import get_db
 from app.models import NewsletterInscrito
+
+log = logging.getLogger("recycl")
 
 router = APIRouter(prefix="/api/newsletter", tags=["Newsletter"])
 
@@ -29,8 +34,28 @@ def verificar_chave_n8n(x_api_key: str = Header(default="")):
         )
 
 
+def notificar_n8n(nome: str, email: str):
+    url = (N8N_WEBHOOK_URL or "").strip()
+    if not url:
+        return
+    try:
+        payload = json.dumps({"nome": nome, "email": email}).encode("utf-8")
+        headers = {"Content-Type": "application/json"}
+        if N8N_API_KEY:
+            headers["x-api-key"] = N8N_API_KEY.strip()
+        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            log.info("Webhook n8n notificado (%s) para %s", resp.status, email)
+    except Exception as erro:
+        log.error("Falha ao notificar webhook n8n para %s: %s", email, erro)
+
+
 @router.post("", status_code=status.HTTP_201_CREATED)
-def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db)):
+def inscrever_newsletter(
+    dados: NewsletterCreate,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
     if not dados.consentimento:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -38,6 +63,8 @@ def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db))
         )
 
     email_normalizado = dados.email.strip().lower()
+    nome_limpo = dados.nome.strip()
+
     existente = (
         db.query(NewsletterInscrito)
         .filter(NewsletterInscrito.email == email_normalizado)
@@ -47,10 +74,11 @@ def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db))
     if existente:
         if not existente.ativo:
             existente.ativo = True
-            existente.nome = dados.nome.strip()
+            existente.nome = nome_limpo
             existente.consentimento = True
             db.commit()
             db.refresh(existente)
+            background_tasks.add_task(notificar_n8n, existente.nome, existente.email)
             return {
                 "mensagem": "Inscrição reativada com sucesso!",
                 "inscrito": {
@@ -67,7 +95,7 @@ def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db))
         )
 
     novo = NewsletterInscrito(
-        nome=dados.nome.strip(),
+        nome=nome_limpo,
         email=email_normalizado,
         consentimento=True,
         ativo=True,
@@ -75,6 +103,8 @@ def inscrever_newsletter(dados: NewsletterCreate, db: Session = Depends(get_db))
     db.add(novo)
     db.commit()
     db.refresh(novo)
+
+    background_tasks.add_task(notificar_n8n, novo.nome, novo.email)
 
     return {
         "mensagem": "Inscrição realizada com sucesso!",
