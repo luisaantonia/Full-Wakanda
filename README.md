@@ -64,21 +64,21 @@ O projeto busca integrar tecnologia, análise de dados e inteligência artificia
 - Python
 - FastAPI
 - SQLAlchemy
-- PyMySQL
-- MySQL
+- PostgreSQL (Supabase)
+- Psycopg
 - Google GenAI (Gemini)
+- n8n (Webhook de automação)
 - Uvicorn
 - python-dotenv
-- httpx
+- Render (Deploy em produção)
 
-### Dados e Analytics (EDA)
+### Ferramentas e Análise de Dados
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Google Colab / Jupyter Notebook
+- Jupyter Notebook (Análise Exploratória de Dados — EDA)
+- Visual Studio Code
+- Supabase (Banco de dados PostgreSQL)
+- Render (Hospedagem em nuvem)
+- Git e GitHub
 
 ## Documentação
 
