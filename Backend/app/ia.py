@@ -142,15 +142,19 @@ def perguntar_ao_recy(
         for m in mensagens
     ]
 
+    opcoes_config: dict = {
+        "system_instruction": _montar_instrucoes(ecopontos, coletas),
+        "max_output_tokens": 450,
+        "temperature": 0.3,
+    }
+
+    if "2.5" in (config.GEMINI_MODEL or ""):
+        opcoes_config["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+
     resposta = cliente.models.generate_content(
         model=config.GEMINI_MODEL,
         contents=conteudos,
-        config=types.GenerateContentConfig(
-            system_instruction=_montar_instrucoes(ecopontos, coletas),
-            max_output_tokens=450,
-            temperature=0.3,
-            thinking_config=types.ThinkingConfig(thinking_budget=0),
-        ),
+        config=types.GenerateContentConfig(**opcoes_config),
     )
 
     texto = (resposta.text or "").strip()
