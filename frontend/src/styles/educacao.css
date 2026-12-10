@@ -760,3 +760,7 @@ button.educacao-text-link:hover {
     background-position: center;
   }
 }
+
+.educacao-artigos-grid > .educacao-artigo-card:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
