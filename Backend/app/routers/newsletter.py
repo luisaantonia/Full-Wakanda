@@ -34,20 +34,31 @@ def verificar_chave_n8n(x_api_key: str = Header(default="")):
         )
 
 
-def notificar_n8n(nome: str, email: str):
+def notificar_n8n(inscrito_id: int, nome: str, email: str):
     url = (N8N_WEBHOOK_URL or "").strip()
     if not url:
+        print("AVISO N8N: N8N_WEBHOOK_URL esta vazia no ambiente!", flush=True)
         return
     try:
-        payload = json.dumps({"nome": nome, "email": email}).encode("utf-8")
-        headers = {"Content-Type": "application/json"}
+        payload = json.dumps({
+            "id": inscrito_id,
+            "nome": nome,
+            "email": email,
+            "ativo": True,
+        }).encode("utf-8")
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "RECYCL-AI-Backend/1.0",
+        }
         if N8N_API_KEY:
             headers["x-api-key"] = N8N_API_KEY.strip()
+        print(f"ENVIANDO N8N: POST para {url} | payload={payload.decode('utf-8')}", flush=True)
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("Webhook n8n notificado (%s) para %s", resp.status, email)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            corpo = resp.read().decode("utf-8", errors="ignore")
+            print(f"SUCESSO N8N: status={resp.status} | resposta={corpo}", flush=True)
     except Exception as erro:
-        log.error("Falha ao notificar webhook n8n para %s: %s", email, erro)
+        print(f"ERRO N8N: falha ao chamar {url} -> {erro}", flush=True)
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -78,7 +89,7 @@ def inscrever_newsletter(
             existente.consentimento = True
             db.commit()
             db.refresh(existente)
-            background_tasks.add_task(notificar_n8n, existente.nome, existente.email)
+            background_tasks.add_task(notificar_n8n, existente.id, existente.nome, existente.email)
             return {
                 "mensagem": "Inscrição reativada com sucesso!",
                 "inscrito": {
@@ -104,7 +115,7 @@ def inscrever_newsletter(
     db.commit()
     db.refresh(novo)
 
-    background_tasks.add_task(notificar_n8n, novo.nome, novo.email)
+    background_tasks.add_task(notificar_n8n, novo.id, novo.nome, novo.email)
 
     return {
         "mensagem": "Inscrição realizada com sucesso!",
