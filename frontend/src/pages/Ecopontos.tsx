@@ -81,6 +81,17 @@ const categorias = [
     imagem: 'plasticos.webp',
     descricao: 'Embalagens, garrafas e outros materiais plásticos.',
   },
+    {
+    titulo: 'Medicamentos',
+    imagem: 'eletronicos.webp',
+    descricao: 'Medicamentos vencidos ou em desuso e suas embalagens.',
+  },
+  {
+    titulo: 'Seringas',
+    imagem: 'eletronicos.webp',
+    descricao: 'Seringas e materiais perfurocortantes de uso domiciliar.',
+  },
+
 ];
 
 const orientacoes = [
