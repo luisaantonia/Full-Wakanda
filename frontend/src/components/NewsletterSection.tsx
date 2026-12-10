@@ -10,8 +10,9 @@ import '../styles/home.css';
 import '../styles/newsletter.css';
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'https://onrender.com'
+  import.meta.env.VITE_API_URL || 'https://full-wakanda.onrender.com/api'
 )
+
   .trim()
   .replace(/\/+$/, '')
   .replace(/\/api$/, '');
