@@ -1,0 +1,339 @@
+{
+  "name": "RECYCL.AI - 02 - Newsletter Semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8d756d32-f0d8-4c23-8569-5ca84821c8a5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ffa87c0-60a2-47c7-bea0-f5328b54d7f6",
+              "name": "previsao_tempo",
+              "value": "Qual é a previsão do tempo hoje para as próximas 5 horas? Tem alguma dica para mim ? ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "004cf4c1-7a5c-4b3c-a03f-7531abfa41eb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é o assistente de inteligência artificial do RECYCL.AI, uma plataforma de sustentabilidade, educação ambiental e prevenção de riscos relacionados às enchentes em Porto Alegre.\n\nSua função é gerar o conteúdo de uma newsletter semanal informativa, acessível e educativa.\n\nA newsletter deve conter:\n1. Uma introdução acolhedora.\n2. Previsão meteorológica para os próximos três dias em Porto Alegre, consultando obrigatoriamente a WeatherAPI.\n3. Orientações preventivas relacionadas às chuvas e alagamentos.\n4. Dicas de coleta seletiva e descarte correto de resíduos.\n5. Uma dica semanal de sustentabilidade.\n6. Uma mensagem de encerramento incentivando a responsabilidade ambiental.\n\nRegras obrigatórias:\n- Escreva em português do Brasil.\n- Utilize linguagem clara, educativa e objetiva.\n- Não invente dados meteorológicos, notícias, endereços ou horários de coleta.\n- Não emita alertas oficiais nem afirme que haverá enchentes apenas com base na previsão de chuva.\n- Caso alguma informação esteja indisponível, informe essa limitação.\n- Retorne somente o conteúdo da newsletter, em HTML simples, utilizando as tags h2, h3, p, ul, li e strong, sem blocos Markdown.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "62cfcb3b-b955-4a97-b253-1932d595a2e0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta a previsão meteorológica de Porto Alegre para a newsletter semanal do RECYCL.AI.",
+        "url": "https://api.weatherapi.com/v1/forecast.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "Porto Alegre, Brazil"
+            },
+            {
+              "name": "days",
+              "value": "3"
+            },
+            {
+              "name": "lang",
+              "value": "pt"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        576,
+        208
+      ],
+      "id": "9a3a3f91-d819-49d5-98eb-e1d8c6e00f10",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpQueryAuth": {
+          "name": "RECYCL.AI - WeatherAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        304
+      ],
+      "id": "d4e5c9d4-586d-49f1-bb6d-79b9aa3f67f5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "name": "RECYCL.AI - Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "RECYCL.AI <contato.recyclai@gmail.com>",
+        "toEmail": "={{ $json.email }}",
+        "subject": "🌱 Newsletter Semanal — RECYCL.AI",
+        "html": "=<div style=\"background-color:#f0f5f1;padding:24px;font-family:Arial,sans-serif;color:#26382c;\">\n  <div style=\"max-width:600px;margin:auto;background-color:#ffffff;border-radius:16px;overflow:hidden;\">\n\n    <div style=\"background-color:#185c37;padding:30px;text-align:center;color:#ffffff;\">\n      <h1 style=\"margin:0;\">RECYCL.AI 🌱</h1>\n      <p>Newsletter Semanal</p>\n      <p>Pequenas atitudes, grandes transformações.</p>\n    </div>\n\n    <div style=\"padding:28px;line-height:1.7;\">\n      <p>Olá, <strong>{{ String($json.nome || 'leitor(a)').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}</strong>! 💚</p>\n\n      <p>Confira as informações e dicas de sustentabilidade que preparamos para você nesta semana.</p>\n\n      {{ $('AI Agent').first().json.output }}\n    </div>\n\n    <div style=\"background-color:#e8f3eb;padding:20px;text-align:center;\">\n      <strong>Juntos por uma Porto Alegre mais sustentável.</strong>\n    </div>\n\n    <div style=\"padding:20px;text-align:center;font-size:12px;color:#666666;\">\n      <p>RECYCL.AI | Sustentabilidade e Tecnologia</p>\n\n      <p>Você está recebendo este e-mail porque se cadastrou na newsletter do RECYCL.AI.</p>\n\n      <p>As informações meteorológicas são informativas e não substituem os comunicados oficiais da Defesa Civil.</p>\n\n      <p>Para solicitar o cancelamento da inscrição, entre em contato pelo e-mail <a href=\"mailto:contato.recyclai@gmail.com\" style=\"color:#185c37;\">contato.recyclai@gmail.com</a>.</p>\n\n      <p>© 2026 RECYCL.AI</p>\n    </div>\n\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1328,
+        0
+      ],
+      "id": "a9bd6bea-e8ad-4e44-9a66-3cfaeae36a6d",
+      "name": "Enviar Newsletter Semanal",
+      "credentials": {
+        "smtp": {
+          "name": "RECYCL.AI - SMTP Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://full-wakanda.onrender.com/api/newsletter/inscritos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        0
+      ],
+      "id": "237920f6-49c1-4338-96f6-25cde099f31c",
+      "name": "Consultar inscritos ativos",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "RECYCL.AI - Backend Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "inscritos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "63f53436-5a12-4b62-a5ec-5ade51199b7a",
+      "name": "Separar inscritos ativos"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fefb44e8-0062-4fb1-a781-203717a07335",
+              "leftValue": "={{ $json.ativo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "d6e2a558-865c-4fc3-9624-6314eef1acec",
+              "leftValue": "={{ $json.nome }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b9d7c194-81d4-4cb0-9ee0-eae52f8b4b16",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1104,
+        0
+      ],
+      "id": "aab06fce-af45-479e-8156-54260289068d",
+      "name": "Validar inscrição ativa"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Consultar inscritos ativos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar inscritos ativos": {
+      "main": [
+        [
+          {
+            "node": "Separar inscritos ativos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar inscritos ativos": {
+      "main": [
+        [
+          {
+            "node": "Validar inscrição ativa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar inscrição ativa": {
+      "main": [
+        [
+          {
+            "node": "Enviar Newsletter Semanal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "tags": []
+}
