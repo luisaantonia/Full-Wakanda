@@ -1,0 +1,192 @@
+{
+  "name": "RECYCL.AI - 01 - Boas-vindas",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "recycl-ai/newsletter",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "335b47ae-e729-4d82-ab13-fc40fa9ead50",
+      "name": "Webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "RECYCL.AI - Backend Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "05c0f2d2-36f3-4431-96d8-91c48b9a6f24",
+              "name": "id",
+              "value": "={{ $json.body.id }}",
+              "type": "number"
+            },
+            {
+              "id": "51264ca8-f945-4a74-aa4c-2959c672d4aa",
+              "name": "nome",
+              "value": "={{ $json.body.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "b73e60dd-b9c6-4d6e-9167-8586882c58b9",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "bdb0c54a-d103-4290-939b-7cdd6f268822",
+              "name": "ativo",
+              "value": "={{ $json.body.ativo }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e9a38cbc-78a6-4bee-ae41-e21b6f846f01",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b0d6d7b0-782a-4a75-94ae-a3ce27cf6309",
+              "leftValue": "={{ $json.nome }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a492e4e7-3d13-4e41-9c63-9fe08bab18ae",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "78d698bf-84f6-41f3-a38d-13e51e5b02ff",
+              "leftValue": "={{ $json.ativo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "1fa6f508-cec7-4237-b6bb-4a072e2e952c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fromEmail": "RECYCL.AI <contato.recyclai@gmail.com>",
+        "toEmail": "={{$json.email }}",
+        "subject": "Bem-vindo(a) ao RECYCL.AI! 🌱",
+        "html": "=<div style=\"background-color:#f0f5f1;padding:24px;font-family:Arial,sans-serif;color:#26382c;\">\n  <div style=\"max-width:600px;margin:auto;background-color:#ffffff;border-radius:16px;overflow:hidden;\">\n\n    <div style=\"background-color:#185c37;padding:30px;text-align:center;color:#ffffff;\">\n      <h1 style=\"margin:0;\">RECYCL.AI 🌱</h1>\n      <p>Pequenas atitudes, grandes transformações.</p>\n    </div>\n\n    <div style=\"padding:28px;line-height:1.7;\">\n\n      <h2 style=\"color:#185c37;\">Boas-vindas ao RECYCL.AI!</h2>\n\n      <p>Olá, <strong>{{ String($json.nome || 'leitor(a)').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}</strong>! 💚</p>\n\n      <p>Sua inscrição na newsletter do RECYCL.AI foi realizada com sucesso!</p>\n\n      <p>A partir de agora, você faz parte de uma comunidade comprometida com a sustentabilidade e a prevenção ambiental em Porto Alegre.</p>\n\n      <p>Você poderá receber:</p>\n\n      <ul>\n        <li>Dicas de sustentabilidade e educação ambiental;</li>\n        <li>Informações sobre coleta seletiva e descarte correto;</li>\n        <li>Previsões meteorológicas;</li>\n        <li>Informações preventivas sobre riscos ambientais.</li>\n      </ul>\n\n      <p>Estamos felizes em ter você conosco nessa jornada!</p>\n\n    </div>\n\n    <div style=\"background-color:#e8f3eb;padding:20px;text-align:center;\">\n      <strong>Juntos por uma Porto Alegre mais sustentável.</strong>\n    </div>\n\n    <div style=\"padding:20px;text-align:center;font-size:12px;color:#666666;\">\n      <p>RECYCL.AI | Sustentabilidade e Tecnologia</p>\n      <p>Você está recebendo este e-mail porque se cadastrou na newsletter do RECYCL.AI.</p>\n      <p>Para solicitar o cancelamento da inscrição, entre em contato pelo e-mail contato.recyclai@gmail.com.</p>\n      <p>© 2026 RECYCL.AI</p>\n    </div>\n\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "d0c9d9d0-3641-441a-9ef6-71dbf4dc3a29",
+      "name": "Send an Email",
+      "credentials": {
+        "smtp": {
+          "name": "RECYCL.AI - SMTP Gmail"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "tags": []
+}

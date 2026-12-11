@@ -1,0 +1,475 @@
+{
+  "name": "RECYCL.AI - 03 - Alertas Urgentes (Homologação)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 3
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f19a5eb4-b6be-48c4-9b14-02164cb33c1b",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.weatherapi.com/v1/forecast.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "Porto Alegre, Brazil"
+            },
+            {
+              "name": "days",
+              "value": "2"
+            },
+            {
+              "name": "lang",
+              "value": "pt"
+            },
+            {
+              "name": "alerts",
+              "value": "yes"
+            },
+            {
+              "name": "aqi",
+              "value": "no"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "54001582-98ea-499e-9e3e-f85bd0344a67",
+      "name": "Consultar condições meteorológicas",
+      "credentials": {
+        "httpQueryAuth": {
+          "name": "RECYCL.AI - WeatherAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "74b3d2c0-b300-4b0d-aa79-c13e03dc4638",
+              "leftValue": "=\n{{ $json.alerts?.alert?.length ?? 0 }}\n",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "773fcc35-d331-4ad5-9b06-1cce2dea4e38",
+      "name": "Verificar alertas meteorológicos"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "alerts.alert",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "bb2e034c-2f93-40cc-878e-6c8b423d06ab",
+      "name": "Separar alertas meteorológicos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19660e14-2283-403c-80bd-6a9c9f9a6980",
+              "name": "alertId",
+              "value": "=\n{{ [$json.headline, $json.event, $json.areas, $json.effective ?? '', $json.expires ?? ''].join('|') }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "a9bb995f-e064-4782-bf21-7a4ccd0db894",
+      "name": "Identificar alerta"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nVocê é o assistente do RECYCL.AI, uma plataforma de sustentabilidade e prevenção ambiental em Porto Alegre.\n\nElabore uma mensagem informativa com base exclusivamente nos dados meteorológicos recebidos.\n\nTítulo: {{ $json.headline }}\nEvento: {{ $json.event }}\nSeveridade: {{ $json.severity }}\nUrgência: {{ $json.urgency }}\nRegião: {{ $json.areas }}\nDescrição: {{ $json.desc }}\nOrientações: {{ $json.instruction }}\n\nRegras obrigatórias:\n- Escreva em português do Brasil.\n- Utilize linguagem clara, objetiva e responsável.\n- Não invente informações.\n- Não altere a severidade do alerta.\n- Não confirme riscos de enchente sem evidências.\n- Preserve as orientações da fonte original.\n- Recomende acompanhar os comunicados da Defesa Civil.\n- Se os dados forem simulados, destaque que se trata de um TESTE SEM VALIDADE OFICIAL.\n- Retorne somente HTML simples, utilizando h2, h3, p, ul, li e strong.\n- Não utilize blocos Markdown.\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1264,
+        -96
+      ],
+      "id": "906a4490-2aa0-44aa-a114-fcc184a12a85",
+      "name": "Gerar mensagem preventiva"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        112
+      ],
+      "id": "ddc63f16-6a2e-4e80-87f9-fe112b4f30ee",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "name": "RECYCL.AI - Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "RECYCL.AI <contato.recyclai@gmail.com>",
+        "toEmail": "contato.recyclai@gmail.com",
+        "subject": "[TESTE] ⚠️ Alerta preventivo — RECYCL.AI",
+        "html": "=<div style=\"background-color:#f0f5f1;padding:24px;font-family:Arial,sans-serif;color:#26382c;\">\n  <div style=\"max-width:600px;margin:auto;background-color:#ffffff;border-radius:16px;overflow:hidden;\">\n\n    <div style=\"background-color:#185c37;padding:30px;text-align:center;color:#ffffff;\">\n      <h1 style=\"margin:0;\">RECYCL.AI 🌱</h1>\n      <p>Monitoramento e prevenção ambiental</p>\n      <p>Informação que transforma e protege.</p>\n    </div>\n\n    <div style=\"background-color:#fff3cd;color:#856404;padding:18px;text-align:center;\">\n      <strong>⚠️ AMBIENTE DE TESTE — SEM VALIDADE OFICIAL</strong>\n    </div>\n\n    <div style=\"padding:28px;line-height:1.7;\">\n\n      <p>Olá, <strong>{{ String($json.nome || 'leitor(a)').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}</strong>! 💚</p>\n\n      <p>O RECYCL.AI preparou uma mensagem informativa sobre as condições meteorológicas e orientações de prevenção ambiental.</p>\n\n      {{ $json.output }}\n\n    </div>\n\n    <div style=\"background-color:#e8f3eb;padding:20px;text-align:center;\">\n      <strong>Informação e prevenção ajudam a proteger vidas.</strong>\n    </div>\n\n    <div style=\"padding:20px;text-align:center;font-size:12px;color:#666666;\">\n\n      <p>RECYCL.AI | Sustentabilidade e Tecnologia</p>\n\n      <p>Fonte meteorológica: WeatherAPI. Durante os testes, poderão ser utilizados dados simulados.</p>\n\n      <p>Este e-mail é destinado à validação interna da automação.</p>\n\n      <p>As informações apresentadas não substituem os alertas oficiais das autoridades competentes.</p>\n\n      <p>Acompanhe sempre os comunicados oficiais da Defesa Civil.</p>\n\n      <p>Dúvidas ou solicitações de cancelamento da inscrição: <a href=\"mailto:contato.recyclai@gmail.com\" style=\"color:#185c37;\">contato.recyclai@gmail.com</a>.</p>\n\n      <p>© 2026 RECYCL.AI</p>\n\n    </div>\n\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        32
+      ],
+      "id": "6528bfd9-6f56-4a15-8788-0d85249b72be",
+      "name": "Enviar alerta preventivo",
+      "credentials": {
+        "smtp": {
+          "name": "RECYCL.AI - SMTP Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://full-wakanda.onrender.com/api/newsletter/inscritos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1568,
+        -432
+      ],
+      "id": "a6111bc5-e6b1-4953-9c41-a076ea7502cf",
+      "name": "Consultar inscritos ativos",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "RECYCL.AI - Backend Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "inscritos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        -432
+      ],
+      "id": "1c31ff7a-d68b-4935-8a61-f022123b73c4",
+      "name": "Separar inscritos ativos"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1856,
+        32
+      ],
+      "id": "e129b351-0bdf-46ee-91a1-f0c3cd23a39f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bdf1e711-9c15-4ed5-8bd9-a17ac5bc6d3a",
+              "leftValue": "={{ $json.ativo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e6fca61a-dd18-49e8-9f75-7f8b1b043f56",
+              "leftValue": "={{ $json.nome }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "3264c59f-9d26-40d2-86d4-6e0ec484a4de",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2112,
+        -432
+      ],
+      "id": "fad5cd7d-232e-46fe-a7f4-609b6371c522",
+      "name": "Validar inscrição ativa"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.alertId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -96
+      ],
+      "id": "6b7332fa-d943-4943-90f1-a20f72044fd7",
+      "name": "Verificar alertas duplicados (Remove Duplicates)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Consultar condições meteorológicas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar condições meteorológicas": {
+      "main": [
+        [
+          {
+            "node": "Verificar alertas meteorológicos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar alertas meteorológicos": {
+      "main": [
+        [
+          {
+            "node": "Separar alertas meteorológicos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar alertas meteorológicos": {
+      "main": [
+        [
+          {
+            "node": "Identificar alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Identificar alerta": {
+      "main": [
+        [
+          {
+            "node": "Verificar alertas duplicados (Remove Duplicates)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Gerar mensagem preventiva",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar mensagem preventiva": {
+      "main": [
+        [
+          {
+            "node": "Consultar inscritos ativos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar inscritos ativos": {
+      "main": [
+        [
+          {
+            "node": "Separar inscritos ativos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar inscritos ativos": {
+      "main": [
+        [
+          {
+            "node": "Validar inscrição ativa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Enviar alerta preventivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar inscrição ativa": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Verificar alertas duplicados (Remove Duplicates)": {
+      "main": [
+        [
+          {
+            "node": "Gerar mensagem preventiva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "tags": []
+}
