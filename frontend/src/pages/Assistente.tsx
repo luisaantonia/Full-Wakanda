@@ -1,5 +1,4 @@
-import { useState } from 'react';
-
+import { useEffect, useRef, useState } from 'react';
 import {
   Plus,
   Recycle,
@@ -19,10 +18,19 @@ import {
 import '../styles/assistente.css';
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
+  import.meta.env.VITE_API_URL || 'https://full-wakanda.onrender.com/api'
 )
+  .trim()
   .replace(/\/+$/, '')
   .replace(/\/api$/, '');
+
+const STORAGE_KEY = 'recycl_ai_chat_historico_v1';
+
+interface MensagemChat {
+  id: string;
+  papel: 'usuario' | 'recy';
+  texto: string;
+}
 
 const categorias = [
   { titulo: 'Descarte correto', icone: Recycle },
@@ -52,19 +60,41 @@ const sugestoes = [
 
 export default function Assistente() {
   const [mensagem, setMensagem] = useState('');
-  const [pergunta, setPergunta] = useState('');
-  const [resposta, setResposta] = useState('');
+  const [historico, setHistorico] = useState<MensagemChat[]>(() => {
+    const salvo = window.localStorage.getItem(STORAGE_KEY);
+    if (!salvo) return [];
+    const parsed = JSON.parse(salvo);
+    return Array.isArray(parsed) ? parsed : [];
+  });
   const [carregando, setCarregando] = useState(false);
-  const [feedback, setFeedback] = useState('');
+  const [feedbackId, setFeedbackId] = useState<string | null>(null);
+  const [feedbackTexto, setFeedbackTexto] = useState('');
+  const fimMensagensRef = useRef<HTMLDivElement | null>(null);
 
-  async function enviarMensagem(texto: string) {
-    const textoLimpo = texto.trim();
+  useEffect(() => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(historico));
+    fimMensagensRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [historico, carregando]);
+
+  async function enviarMensagem(
+    texto: string,
+    historicoBase?: MensagemChat[]
+  ) {
+       const textoLimpo = texto.trim();
     if (!textoLimpo || carregando) return;
 
-    setPergunta(textoLimpo);
-    setResposta('');
+    const base = historicoBase ?? historico;
+    const novaPergunta: MensagemChat = {
+      id: `user-${crypto.randomUUID()}`,
+      papel: 'usuario',
+      texto: textoLimpo,
+    };
+
+    const historicoAtualizado = [...base, novaPergunta];
+    setHistorico(historicoAtualizado);
     setMensagem('');
-    setFeedback('');
+    setFeedbackId(null);
+    setFeedbackTexto('');
     setCarregando(true);
 
     try {
@@ -75,12 +105,16 @@ export default function Assistente() {
         },
         body: JSON.stringify({
           mensagem: textoLimpo,
-          pergunta: textoLimpo,
+          historico: base.map((item) => ({
+            papel: item.papel,
+            texto: item.texto,
+          })),
         }),
       });
 
       if (!response.ok) {
-        throw new Error(`Erro HTTP ${response.status}`);
+        const erroData = await response.json().catch(() => null);
+        throw new Error(erroData?.detail || `Erro HTTP ${response.status}`);
       }
 
       const data = await response.json();
@@ -90,27 +124,60 @@ export default function Assistente() {
         data.mensagem ||
         'Não recebi uma resposta do assistente no momento.';
 
-      setResposta(textoResposta);
-    } catch {
-      setResposta(
-        'Não foi possível falar com o Recy agora. Verifique se o servidor está online e tente novamente em instantes. 🌱'
-      );
+      setHistorico((prev) => [
+        ...prev,
+        {
+          id: `recy-${Date.now()}`,
+          papel: 'recy',
+          texto: textoResposta,
+        },
+      ]);
+    } catch (erro) {
+      const detalhe =
+        erro instanceof Error &&
+        erro.message &&
+        !erro.message.startsWith('Erro HTTP')
+          ? erro.message
+          : 'Não foi possível falar com o Recy agora. Verifique se o servidor está online e tente novamente em instantes. 🌱';
+
+      setHistorico((prev) => [
+        ...prev,
+        {
+          id: `recy-erro-${Date.now()}`,
+          papel: 'recy',
+          texto: detalhe,
+        },
+      ]);
     } finally {
       setCarregando(false);
     }
   }
 
+  function refazerUltimaPergunta() {
+    if (carregando || historico.length === 0) return;
+
+    const ultimoIndiceUsuario = [...historico]
+      .map((item) => item.papel)
+      .lastIndexOf('usuario');
+
+    if (ultimoIndiceUsuario === -1) return;
+
+    const ultimaPergunta = historico[ultimoIndiceUsuario].texto;
+    const historicoAnterior = historico.slice(0, ultimoIndiceUsuario);
+    enviarMensagem(ultimaPergunta, historicoAnterior);
+  }
+
   function novaConversa() {
-    setPergunta('');
-    setResposta('');
+    setHistorico([]);
     setMensagem('');
-    setFeedback('');
+    setFeedbackId(null);
+    setFeedbackTexto('');
     setCarregando(false);
+    window.localStorage.removeItem(STORAGE_KEY);
   }
 
   return (
     <main className="assistente-page container">
-      {/* BARRA LATERAL */}
       <aside className="recy-sidebar">
         <button className="recy-nova-conversa" onClick={novaConversa}>
           <Plus size={20} />
@@ -147,10 +214,8 @@ export default function Assistente() {
         </div>
       </aside>
 
-      {/* ÁREA PRINCIPAL DO CHAT */}
       <section className="recy-chat">
-        {!pergunta ? (
-          /* ESTADO INICIAL */
+        {historico.length === 0 ? (
           <div className="recy-boas-vindas">
             <div className="recy-mascote-circle">
               <img src="/assets/brand/recy-2.svg" alt="Mascote Recy" />
@@ -181,7 +246,6 @@ export default function Assistente() {
             </div>
           </div>
         ) : (
-          /* ESTADO DE CONVERSA */
           <>
             <div className="recy-chat-header">
               <img src="/assets/brand/recy-2.svg" alt="Recy" />
@@ -193,102 +257,135 @@ export default function Assistente() {
             </div>
 
             <div className="recy-mensagens" aria-live="polite">
-              <div className="recy-mensagem-usuario">{pergunta}</div>
+              {historico.map((item, idx) => {
+                if (item.papel === 'usuario') {
+                  return (
+                    <div key={item.id} className="recy-mensagem-usuario">
+                      {item.texto}
+                    </div>
+                  );
+                }
 
-              <div className="recy-resposta">
-                <img
-                  className="recy-avatar"
-                  src="/assets/brand/recy-2.svg"
-                  alt="Recy"
-                />
+                const ehUltimaResposta = idx === historico.length - 1;
 
-                <div className="recy-resposta-content">
-                  <h3>Recy</h3>
+                return (
+                  <div key={item.id} className="recy-resposta">
+                    <img
+                      className="recy-avatar"
+                      src="/assets/brand/recy-2.svg"
+                      alt="Recy"
+                    />
 
-                  <div className="recy-balao">
-                    {carregando ? (
+                    <div className="recy-resposta-content">
+                      <h3>Recy</h3>
+
+                      <div className="recy-balao">
+                        {item.texto.split('\n').map((linha, index) => {
+                          if (!linha.trim()) {
+                            return (
+                              <div
+                                key={index}
+                                className="recy-espaco-resposta"
+                              />
+                            );
+                          }
+
+                          return (
+                            <div
+                              key={index}
+                              className={
+                                /^[♻🍃🗑📍📞]/u.test(linha)
+                                  ? 'recy-resposta-destaque'
+                                  : 'recy-resposta-texto'
+                              }
+                            >
+                              {linha}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="recy-acoes">
+                        <button
+                          title="Copiar resposta"
+                          aria-label="Copiar resposta"
+                          onClick={async () => {
+                            await navigator.clipboard.writeText(item.texto);
+                            setFeedbackId(item.id);
+                            setFeedbackTexto('Resposta copiada!');
+                          }}
+                        >
+                          <Copy size={18} />
+                        </button>
+
+                        <button
+                          title="Gostei"
+                          aria-label="Gostei"
+                          onClick={() => {
+                            setFeedbackId(item.id);
+                            setFeedbackTexto('Obrigada pelo feedback!');
+                          }}
+                        >
+                          <ThumbsUp size={18} />
+                        </button>
+
+                        <button
+                          title="Não gostei"
+                          aria-label="Não gostei"
+                          onClick={() => {
+                            setFeedbackId(item.id);
+                            setFeedbackTexto('Obrigada pelo feedback!');
+                          }}
+                        >
+                          <ThumbsDown size={18} />
+                        </button>
+
+                        {ehUltimaResposta && !carregando && (
+                          <button
+                            title="Refazer pergunta"
+                            aria-label="Refazer pergunta"
+                            onClick={refazerUltimaPergunta}
+                          >
+                            <RefreshCw size={18} />
+                          </button>
+                        )}
+                      </div>
+
+                      {feedbackId === item.id && feedbackTexto && (
+                        <small className="recy-feedback" role="status">
+                          {feedbackTexto}
+                        </small>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {carregando && (
+                <div className="recy-resposta">
+                  <img
+                    className="recy-avatar"
+                    src="/assets/brand/recy-2.svg"
+                    alt="Recy"
+                  />
+
+                  <div className="recy-resposta-content">
+                    <h3>Recy</h3>
+
+                    <div className="recy-balao">
                       <div className="recy-resposta-texto">
                         Pensando na melhor orientação para você... 🌱
                       </div>
-                    ) : (
-                      resposta.split('\n').map((linha, index) => {
-                        if (!linha.trim()) {
-                          return (
-                            <div key={index} className="recy-espaco-resposta" />
-                          );
-                        }
-
-                        return (
-                          <div
-                            key={index}
-                            className={
-                              /^[♻🍃🗑]/u.test(linha)
-                                ? 'recy-resposta-destaque'
-                                : 'recy-resposta-texto'
-                            }
-                          >
-                            {linha}
-                          </div>
-                        );
-                      })
-                    )}
-                  </div>
-
-                  {!carregando && resposta && (
-                    <div className="recy-acoes">
-                      <button
-                        title="Copiar resposta"
-                        aria-label="Copiar resposta"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(resposta);
-                            setFeedback('Resposta copiada!');
-                          } catch {
-                            setFeedback('Não foi possível copiar.');
-                          }
-                        }}
-                      >
-                        <Copy size={18} />
-                      </button>
-
-                      <button
-                        title="Gostei"
-                        aria-label="Gostei"
-                        onClick={() => setFeedback('Obrigada pelo feedback!')}
-                      >
-                        <ThumbsUp size={18} />
-                      </button>
-
-                      <button
-                        title="Não gostei"
-                        aria-label="Não gostei"
-                        onClick={() => setFeedback('Obrigada pelo feedback!')}
-                      >
-                        <ThumbsDown size={18} />
-                      </button>
-
-                      <button
-                        title="Refazer pergunta"
-                        aria-label="Refazer pergunta"
-                        onClick={() => enviarMensagem(pergunta)}
-                      >
-                        <RefreshCw size={18} />
-                      </button>
                     </div>
-                  )}
-
-                  {feedback && (
-                    <small className="recy-feedback" role="status">
-                      {feedback}
-                    </small>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
+
+              <div ref={fimMensagensRef} />
             </div>
           </>
         )}
 
-        {/* CAMPO DE MENSAGEM */}
         <div className="recy-chat-bottom">
           <form
             className="recy-input"
